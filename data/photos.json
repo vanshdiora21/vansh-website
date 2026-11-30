@@ -20,36 +20,6 @@
     "trip": ""
   },
   {
-    "id": "v03",
-    "src": "media/photos/v03.jpg",
-    "caption": "Skywalk over the lake",
-    "year": "2023",
-    "w": 1200,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v04",
-    "src": "media/photos/v04.jpg",
-    "caption": "Under the arch",
-    "year": "",
-    "w": 1200,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v05",
-    "src": "media/photos/v05.jpg",
-    "caption": "Lake at dusk",
-    "year": "2020",
-    "w": 1600,
-    "h": 1200,
-    "place": "",
-    "trip": ""
-  },
-  {
     "id": "v07",
     "src": "media/photos/v07.jpg",
     "caption": "In the snow",
@@ -60,122 +30,12 @@
     "trip": ""
   },
   {
-    "id": "v08",
-    "src": "media/photos/v08.jpg",
-    "caption": "Above the coast",
-    "year": "2023",
-    "w": 1201,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v09",
-    "src": "media/photos/v09.jpg",
-    "caption": "Clifftop",
-    "year": "2024",
-    "w": 1200,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v10",
-    "src": "media/photos/v10.jpg",
-    "caption": "",
-    "year": "2024",
-    "w": 968,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v11",
-    "src": "media/photos/v11.jpg",
-    "caption": "Graduation",
-    "year": "2022",
-    "w": 1600,
-    "h": 1200,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v12",
-    "src": "media/photos/v12.jpg",
-    "caption": "",
-    "year": "2022",
-    "w": 1200,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v13",
-    "src": "media/photos/v13.jpg",
-    "caption": "Bougainvillea",
-    "year": "2020",
-    "w": 1200,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v14",
-    "src": "media/photos/v14.jpg",
-    "caption": "Beach at sunset",
-    "year": "2019",
-    "w": 1600,
-    "h": 1173,
-    "place": "",
-    "trip": ""
-  },
-  {
     "id": "v15",
     "src": "media/photos/v15.jpg",
     "caption": "Beach day",
     "year": "2019",
     "w": 1421,
     "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v16",
-    "src": "media/photos/v16.jpg",
-    "caption": "The red car",
-    "year": "2018",
-    "w": 1600,
-    "h": 1200,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v17",
-    "src": "media/photos/v17.jpg",
-    "caption": "With the trophy",
-    "year": "2018",
-    "w": 1200,
-    "h": 1600,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v18",
-    "src": "media/photos/v18.jpg",
-    "caption": "",
-    "year": "2017",
-    "w": 1600,
-    "h": 1067,
-    "place": "",
-    "trip": ""
-  },
-  {
-    "id": "v19",
-    "src": "media/photos/v19.jpg",
-    "caption": "Grand Canyon",
-    "year": "2017",
-    "w": 1600,
-    "h": 1067,
     "place": "",
     "trip": ""
   },

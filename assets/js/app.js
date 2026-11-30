@@ -68,14 +68,32 @@ function renderRail(){
   const cur=route()[0]||"";
   $("#rail").innerHTML=NAV.map(([r,l,i])=>'<a href="#/'+r+'" class="'+(cur===r?"on":"")+'" aria-label="'+l+'"'+(cur===r?' aria-current="page"':"")+">"+ico(i)+'<span class="tip">'+l+"</span></a>").join("")+
     '<span class="sep"></span><button id="searchBtn" aria-label="Search">'+ico("search")+'<span class="tip">Search<kbd>⌘K</kbd></span></button>'+
+    '<button id="palBtn" aria-label="Colours" aria-haspopup="true"><span class="palico"></span><span class="tip">Colours</span></button>'+
     '<button id="themeBtn" aria-label="Switch light or dark">'+themeIco+'<span class="tip">Light / dark</span></button>'+
     (S.canEdit?'<button id="editBtn" class="'+(S.edit?"on":"")+'" aria-label="Edit mode" aria-pressed="'+S.edit+'">'+ico("pencil")+'<span class="tip">'+(S.edit?"Done editing":"Edit my site")+"<kbd>E</kbd></span></button>":"");
 }
 
 /* ---------- theme */
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
-function toggleTheme(){const next=isDark()?"light":"dark";const apply=()=>{document.documentElement.dataset.theme=next;try{localStorage.setItem("vd-theme",next)}catch(e){}S.maps.forEach(m=>m._vdTiles&&m._vdTiles())};
+function toggleTheme(){const next=isDark()?"light":"dark";const apply=()=>{document.documentElement.dataset.theme=next;try{localStorage.setItem("vd-theme",next)}catch(e){}syncThemeColor();S.maps.forEach(m=>m._vdTiles&&m._vdTiles())};
   if(document.startViewTransition&&!reduce)document.startViewTransition(apply);else apply()}
+
+/* ---------- colour palettes (tokens live in palettes.css; "paper" is the original in site.css) */
+const PALS=[["porcelain","Porcelain","#F7F7F4","#2F45C8","#0E0F12","#93A3FF"],["sage","Sage","#EDF0E9","#2E6A52","#0F1411","#8ED0AE"],["sky","Sky","#EEF2F8","#2753C4","#0C111D","#8DAFFF"],["blush","Blush","#F8F0EE","#A53B56","#151012","#F29AB0"],["graphite","Graphite","#FFFFFF","#111113","#000000","#F2F2F3"],["paper","Paper","#F4EFE7","#3646B0","#0F121B","#97A4FF"]];
+const curPal=()=>document.documentElement.dataset.palette||"porcelain";
+function syncThemeColor(){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()}
+function applyPalette(p){const apply=()=>{document.documentElement.dataset.palette=p;syncThemeColor()};if(document.startViewTransition&&!reduce)document.startViewTransition(apply);else apply()}
+function setPalette(p){applyPalette(p);
+  if(S.edit&&window.VDEdit&&VDEdit.setSitePalette){try{localStorage.removeItem("vd-palette");localStorage.setItem("vd-site-palette",p)}catch(e){}VDEdit.setSitePalette(p)}
+  else{try{localStorage.setItem("vd-palette",p)}catch(e){}}
+  $$("#palpop [data-pal]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pal===p))}
+function togglePalPop(){let pop=$("#palpop");if(pop){pop.remove();return}const dk=isDark();
+  pop=document.createElement("div");pop.id="palpop";pop.className="palpop";pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Colours");
+  pop.innerHTML='<b>Colours</b><div class="palgrid">'+PALS.map(([k,n,lb,la,db,da])=>'<button type="button" data-pal="'+k+'" aria-pressed="'+(k===curPal())+'"><span class="sw" style="background:'+(dk?db:lb)+'"><i style="background:'+(dk?da:la)+'"></i></span>'+n+"</button>").join("")+"</div>"+
+   '<small>'+(S.edit?"Editing: your pick becomes the colours everyone sees.":"Just for you, on this browser.")+"</small>";
+  document.body.appendChild(pop);$("[aria-pressed=true]",pop)?.focus()}
+document.addEventListener("click",e=>{const pop=$("#palpop");if(!pop)return;const b=e.target.closest("[data-pal]");if(b){setPalette(b.dataset.pal);return}if(!e.target.closest("#palpop")&&!e.target.closest("#palBtn"))pop.remove()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#palpop")?.remove()});
 
 /* ---------- edit helpers used by views (no-ops unless editing) */
 const ed=(kind,id,float)=>S.edit?'<button class="edit-chip'+(float?" float":"")+'" data-edit="'+esc(kind)+":"+esc(id||"")+'" type="button">'+ico("pencil")+"Edit</button>":"";
@@ -218,7 +236,7 @@ V.about=()=>{const a=D("about");const secs=(a.sections||[]).filter(x=>S.edit||!x
    out.join("")+foot()+"</div>"};
 function setupAbout(){const toc=$(".toc");if(!toc)return;
   toc.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:reduce?"auto":"smooth"})});
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$(".toc a").forEach(a=>a.classList.toggle("on",a.dataset.jump===en.target.id));const on=$(".toc a.on");on&&on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}}),{rootMargin:"-30% 0px -60% 0px"});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$(".toc a").forEach(a=>a.classList.toggle("on",a.dataset.jump===en.target.id));const on=$(".toc a.on");if(on&&toc.scrollWidth>toc.clientWidth){const dx=on.getBoundingClientRect().left-toc.getBoundingClientRect().left-(toc.clientWidth-on.offsetWidth)/2;toc.scrollBy({left:dx,behavior:reduce?"auto":"smooth"})}}}),{rootMargin:"-30% 0px -60% 0px"});
   $$(".asec").forEach(s=>io.observe(s));S.cleanup.push(()=>io.disconnect())}
 
 /* ---------- EXPERIENCES */
@@ -268,7 +286,7 @@ V.trips=slug=>{if(slug)return tripView(slug);const T=D("trips"),L=T.trips.filter
    '<div class="states"><span><b>'+st.length+'</b><span class="sub">of 50 states</span></span><span class="bar"><i style="width:'+(st.length/50*100)+'%"></i></span>'+ed("states","",false)+'</div><div class="statechips">'+st.map(s=>"<span>"+esc(s)+"</span>").join("")+"</div></header>"+
    '<div class="mapbox"><div id="tripmap" style="height:100%"></div></div>'+
    '<div class="tripgrid">'+L.map(t=>'<a class="tripcard" href="#/trips/'+esc(t.slug)+'" data-slug="'+esc(t.slug)+'"><div class="ph">'+(tripCover(t)?img(tripCover(t),t.title):genBg(t.title))+'<div class="tt"><small>'+esc(t.place||"Trip")+"</small><b>"+esc(t.title)+"</b></div></div>"+
-     '<div class="st"><span>'+(t.start?"<b>"+dateRange(t.start,t.end)+"</b>":"Dates to add")+"</span>"+(tripDays(t)?"<span><b>"+tripDays(t)+"</b> days</span>":"")+(tripPhotos(t)?"<span><b>"+tripPhotos(t)+"</b> photos</span>":"")+(t.draft?'<span class="tag draft">Draft</span>':"")+"</div></a>").join("")+addCard("trip","New trip")+"</div>"+foot()+"</div>"};
+     '<div class="st"><span>'+(t.start?"<b>"+dateRange(t.start,t.end)+"</b>":"Dates to add")+"</span>"+(tripDays(t)?"<span><b>"+tripDays(t)+"</b> day"+(tripDays(t)===1?"":"s")+"</span>":"")+(tripPhotos(t)?"<span><b>"+tripPhotos(t)+"</b> photos</span>":"")+(t.draft?'<span class="tag draft">Draft</span>':"")+"</div></a>").join("")+addCard("trip","New trip")+"</div>"+foot()+"</div>"};
 function setupTrips(){const el=$("#tripmap");if(!el)return;const TL=D("trips").trips.filter(vis).filter(t=>t.lat!=null&&t.lng!=null);const m=mkMap(el,{worldCopyJump:true});if(!m)return;
   const mk={};TL.forEach(t=>{const c=tripCover(t);const icon=L.divIcon({className:"",html:'<div class="vpin">'+(c?'<img src="'+esc(c)+'" alt="">':esc(t.title[0]))+"</div>",iconSize:[38,38],iconAnchor:[19,19]});
     mk[t.slug]=L.marker([t.lat,t.lng],{icon}).addTo(m).bindTooltip(t.title,{className:"vtip",direction:"top",offset:[0,-20]}).on("click",()=>location.hash="/trips/"+t.slug)
@@ -276,13 +294,14 @@ function setupTrips(){const el=$("#tripmap");if(!el)return;const TL=D("trips").t
   if(TL.length)m.fitBounds(TL.map(t=>[t.lat,t.lng]),{padding:[50,50],maxZoom:6});else m.setView([39,-96],4);
   $$(".tripcard").forEach(c=>{c.addEventListener("mouseenter",()=>{const k=mk[c.dataset.slug];k&&k.getElement()?.firstChild?.classList.add("hot")});c.addEventListener("mouseleave",()=>{const k=mk[c.dataset.slug];k&&k.getElement()?.firstChild?.classList.remove("hot")})})}
 function tripView(slug){const t=D("trips").trips.find(x=>x.slug===slug&&vis(x));if(!t)return notFound();const days=t.days||[];const places=days.reduce((n,d)=>n+(d.places||[]).length,0);
-  return '<div class="wide page-in"><a class="back" href="#/trips">'+ico("left")+'Trips</a><section class="triphero"><div class="ph">'+(tripCover(t)?'<img src="'+esc(tripCover(t))+'" alt="">':genBg(t.title))+'<div class="tt"><span class="tag">'+esc(t.place||"Trip")+"</span><h1>"+esc(t.title)+"</h1></div></div>"+
-   '<div class="tripstats">'+(t.start?"<span><b>"+dateRange(t.start,t.end)+"</b></span>":"")+(days.length?"<span><b>"+days.length+"</b> days</span>":"")+(tripPhotos(t)?"<span><b>"+tripPhotos(t)+"</b> photos</span>":"")+(places?"<span><b>"+places+"</b> places</span>":"")+(!t.start&&!days.length?"<span>Still writing this one</span>":"")+ed("trip",t.slug)+"</div></section>"+
+  return '<div class="wide page-in"><a class="back" href="#/trips">'+ico("left")+'Trips</a><section class="triphero"><div class="ph">'+(tripCover(t)?'<img src="'+esc(tripCover(t))+'" alt="">':genBg(t.title))+(S.edit?'<button type="button" class="btn sm coverbtn" data-tcover="'+esc(t.slug)+'">'+ico("photos")+(t.cover?"Change cover photo":"Add a cover photo")+"</button>":"")+'<div class="tt"><span class="tag">'+esc(t.place||"Trip")+"</span><h1>"+esc(t.title)+"</h1></div></div>"+
+   '<div class="tripstats">'+(t.start?"<span><b>"+dateRange(t.start,t.end)+"</b></span>":"")+(days.length?"<span><b>"+days.length+"</b> day"+(days.length===1?"":"s")+"</span>":"")+(tripPhotos(t)?"<span><b>"+tripPhotos(t)+"</b> photos</span>":"")+(places?"<span><b>"+places+"</b> places</span>":"")+(!t.start&&!days.length?"<span>Still writing this one</span>":"")+ed("trip",t.slug)+"</div></section>"+
+   (S.edit?'<div class="tripedit"><button type="button" class="btn sm primary" data-tday="'+esc(t.slug)+'">'+ico("plus")+(days.length?"Add Day "+dayWord(days.length+1):"Add Day One")+'</button><button type="button" class="btn sm" data-edit="trip:'+esc(t.slug)+'">Edit dates, pin and summary</button><span class="sub">Each day is an entry: what you did, places for the map, and photos.</span></div>':"")+
    '<div class="tripbody"><div>'+(t.summary?'<div class="prose" style="margin-bottom:30px">'+md(t.summary)+"</div>":"")+
    (days.length?days.map((d,i)=>{const ph=(d.photos||[]).map(p=>typeof p==="string"?{src:p,caption:""}:p);
      return '<section class="dayblock" data-day="'+i+'"><button class="daycard" type="button" aria-expanded="false"><div class="ph">'+(ph[0]?'<img src="'+esc(ph[0].src)+'" alt="">':genBg(t.title+i))+'<div class="tt"><b>Day '+dayWord(i+1)+"</b><small>"+esc(d.title||(d.places||[]).map(p=>p.name).join(", "))+"</small><time>"+(d.date?fmt(d.date,"short"):"")+"</time></div></div></button>"+
-       '<div class="daymore"><div>'+((d.places||[]).length?'<div class="dayplaces">'+d.places.map((p,k)=>'<button type="button" data-fly="'+i+":"+k+'">'+esc(p.name)+"</button>").join("")+"</div>":"")+'<div class="prose">'+md(d.body||"")+"</div>"+(ph.length?'<div class="gallery" data-gallery>'+ph.map((p,k)=>'<img src="'+esc(p.src)+'" alt="'+esc(p.caption||"")+'" data-k="'+k+'" loading="lazy">').join("")+"</div>":"")+"</div></div></section>"}).join("")
-     :'<div class="empty"><b>Days coming soon</b>'+(S.edit?"Click Edit above to add Day One.":"I'm still writing this trip up.")+"</div>")+
+       '<div class="daymore"><div>'+(S.edit?'<div class="dayedit"><button type="button" class="btn sm" data-tdayedit="'+esc(t.slug)+":"+i+'">Edit Day '+dayWord(i+1)+'</button><button type="button" class="btn sm" data-tphotos="'+esc(t.slug)+":"+i+'">'+ico("photos")+"Add photos</button></div>":"")+((d.places||[]).length?'<div class="dayplaces">'+d.places.map((p,k)=>'<button type="button" data-fly="'+i+":"+k+'">'+esc(p.name)+"</button>").join("")+"</div>":"")+'<div class="prose">'+md(d.body||"")+"</div>"+(ph.length?'<div class="gallery" data-gallery>'+ph.map((p,k)=>'<img src="'+esc(p.src)+'" alt="'+esc(p.caption||"")+'" data-k="'+k+'" loading="lazy">').join("")+"</div>":"")+"</div></div></section>"}).join("")
+     :'<div class="empty"><b>Days coming soon</b>'+(S.edit?"Use Add Day One above to write your first entry.":"I'm still writing this trip up.")+"</div>")+
    '</div><div class="stick"><div class="mapbox"><div id="daymap" style="height:100%"></div></div></div></div>'+foot()+"</div>"}
 function setupTrip(slug){const t=D("trips").trips.find(x=>x.slug===slug);const el=$("#daymap");if(!t||!el)return;const m=mkMap(el);if(!m)return;
   const days=t.days||[];const groups=days.map((d,i)=>(d.places||[]).filter(p=>p.lat!=null).map(p=>{const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:'<div class="vdot"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(m).bindTooltip("Day "+(i+1)+" · "+p.name,{className:"vtip",direction:"top",offset:[0,-8]});mk.on("click",()=>openDay(i,true));return{mk,p}}));
@@ -293,7 +312,7 @@ function setupTrip(slug){const t=D("trips").trips.find(x=>x.slug===slug);const e
   $$(".daycard").forEach(c=>c.addEventListener("click",()=>{const b=c.closest(".dayblock");const o=b.classList.toggle("open");c.setAttribute("aria-expanded",o);if(o)hot(+b.dataset.day)}));
   $$("[data-fly]").forEach(b=>b.addEventListener("click",()=>{const[i,k]=b.dataset.fly.split(":").map(Number);const g=groups[i]&&groups[i].find(x=>x.p===days[i].places[k]);if(g){m.flyTo([g.p.lat,g.p.lng],14,{duration:.8});g.mk.openTooltip()}}));
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=+en.target.dataset.day;$$(".dayblock").forEach(b=>b.classList.toggle("active",b===en.target));hot(i)}}),{rootMargin:"-40% 0px -50% 0px"});
-  $$(".dayblock").forEach(b=>io.observe(b));S.cleanup.push(()=>io.disconnect());if(days.length===1)openDay(0)}
+  $$(".dayblock").forEach(b=>io.observe(b));S.cleanup.push(()=>io.disconnect());if(days.length===1||S.edit)days.forEach((_,i)=>openDay(i))}
 
 /* ---------- LIBRARY */
 const ST={want:{book:"TO READ",movie:"TO WATCH",show:"TO WATCH"},doing:{book:"READING",movie:"WATCHING",show:"WATCHING"},done:{book:"READ",movie:"WATCHED",show:"WATCHED"}};
@@ -367,6 +386,7 @@ document.addEventListener("click",e=>{
   const g=e.target.closest("[data-gallery] img");if(g){const box=g.closest("[data-gallery]");lightbox($$("img",box).map(i=>({src:i.getAttribute("src"),caption:i.alt})),+g.dataset.k);return}
   const pi=e.target.closest(".prose img");if(pi){lightbox([{src:pi.getAttribute("src"),caption:pi.alt}],0);return}
   if(e.target.closest("#themeBtn"))return toggleTheme();
+  if(e.target.closest("#palBtn"))return togglePalPop();
   if(e.target.closest("#searchBtn")||e.target.closest("[data-search]")){e.preventDefault();return openSearch()}
   if(e.target.closest("#editBtn"))return toggleEdit();
   const edc=e.target.closest("[data-edit]");if(edc&&window.VDEdit){e.preventDefault();e.stopPropagation();const[k,...rest]=edc.dataset.edit.split(":");return VDEdit.open(k,rest.join(":"))}
@@ -388,5 +408,7 @@ async function detectEditor(){try{const r=await fetch("api/ping",{cache:"no-stor
   await new Promise((res,rej)=>{const s=document.createElement("script");s.src="assets/js/edit.js?v="+Date.now();s.onload=res;s.onerror=rej;document.body.appendChild(s)});
   S.canEdit=true;try{S.edit=localStorage.getItem("vd-edit")==="1"}catch(e){}}catch(e){}}
 window.VD={S,D,esc,md,fmt,pd,ico,toast,render:()=>render(true),modal,mkMap,lightbox,hue,cover,FILES,excerpt};
-(async()=>{renderRail();await Promise.all([load(),detectEditor()]);render(true)})();
+(async()=>{renderRail();await Promise.all([load(),detectEditor()]);
+  let own=null;try{own=localStorage.getItem("vd-palette")}catch(e){}const sp=(S.data.site&&S.data.site.palette)||"porcelain";try{localStorage.setItem("vd-site-palette",sp)}catch(e){}if(!own&&curPal()!==sp)document.documentElement.dataset.palette=sp;syncThemeColor();
+  render(true)})();
 })();

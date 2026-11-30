@@ -276,5 +276,22 @@ document.addEventListener("click",async e=>{
   if(e.target.closest("#pubBtn")){const close=VD.modal('<div style="padding:26px 24px 8px"><h2 style="font-size:28px">Publish</h2><p class="sub" style="margin:8px 0 16px">This saves a snapshot with git and pushes it to GitHub, so the public site updates in a minute or two.</p><div style="display:flex;gap:8px"><button class="btn primary" id="pubGo">Publish now</button></div></div><div class="pubout" id="pubOut" hidden></div>');
     $("#pubGo").onclick=async()=>{const o=$("#pubOut");o.hidden=false;o.textContent="Publishing…";try{const r=await fetch("api/publish",{method:"POST"});const j=await r.json();o.textContent=j.output||"(no output)";toast(j.ok?"Published":"Publish needs attention")}catch(err){o.textContent="Couldn't reach the editor server."}}}
 });
-window.VDEdit={open,bar,after(){}};
+/* ---------- quick actions on a trip page (cover, add a day, day photos) */
+const tripBy=sl=>D("trips").trips.find(x=>x.slug===sl);
+function pickFiles(multi){return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=!!multi;i.onchange=()=>res([...i.files]);i.click()})}
+document.addEventListener("click",async e=>{
+  const cv=e.target.closest("[data-tcover]");
+  if(cv){e.preventDefault();const t=tripBy(cv.dataset.tcover);if(!t)return;const[f]=await pickFiles(false);if(!f)return;toast("Uploading…");
+    try{t.cover=await upload(f,"trips/"+t.slug);await saveFile("trips");toast("Cover photo saved");VD.render()}catch(err){toast("Couldn't upload: "+err.message)}return}
+  const ad=e.target.closest("[data-tday]");
+  if(ad){e.preventDefault();open("trip",ad.dataset.tday);$("#overlay [data-addday]")?.click();return}
+  const de=e.target.closest("[data-tdayedit]");
+  if(de){e.preventDefault();const[sl,i]=de.dataset.tdayedit.split(":");open("trip",sl);if(!draft)return;draft.days.forEach((d,k)=>d._open=k===+i);draw();setTimeout(()=>$('#days details[data-day="'+i+'"]')?.scrollIntoView({behavior:"smooth"}),60);return}
+  const ph=e.target.closest("[data-tphotos]");
+  if(ph){e.preventDefault();const[sl,i]=ph.dataset.tphotos.split(":");const t=tripBy(sl);const d=t&&t.days[+i];if(!d)return;const fs=await pickFiles(true);if(!fs.length)return;
+    toast("Uploading "+fs.length+" photo"+(fs.length===1?"":"s")+"…");
+    try{d.photos=d.photos||[];for(const f of fs)d.photos.push({src:await upload(f,"trips/"+t.slug),caption:""});await saveFile("trips");toast("Photos added to Day "+(+i+1));VD.render()}catch(err){toast("Couldn't upload: "+err.message)}return}
+});
+async function setSitePalette(p){D("site").palette=p;try{await saveFile("site");toast("Colours saved for everyone")}catch(e){toast("Couldn't save colours: "+e.message)}}
+window.VDEdit={open,bar,setSitePalette,after(){}};
 })();
