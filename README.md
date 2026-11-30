@@ -48,3 +48,4 @@ After that, the **Publish to the web** button in edit mode does `git add`, `comm
 - Photos are shrunk to about 2200px before they're saved.
 - Maps: © OpenStreetMap contributors, tiles by CARTO. Book covers can come from Open Library.
 # vansh-website
+# vansh-website
