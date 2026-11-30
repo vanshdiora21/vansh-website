@@ -96,6 +96,13 @@ document.addEventListener("click",e=>{const pop=$("#palpop");if(!pop)return;cons
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#palpop")?.remove()});
 
 /* ---------- edit helpers used by views (no-ops unless editing) */
+const PAGEDEF={};
+// A page's title + intro line. Text comes from site.json "pages" if set; in edit mode clicking it opens the editor.
+function aboutTitle(){PAGEDEF.about={title:"About me",lede:""};const t=(((D("site").pages)||{}).about||{}).title||"About me";const w=t.trim().split(/\s+/);return w.length>1?esc(w.slice(0,-1).join(" "))+" <em>"+esc(w[w.length-1])+"</em>":esc(t)}
+function PH(key,title,lede){PAGEDEF[key]={title,lede};const o=((D("site").pages)||{})[key]||{};const t=o.title||title,l=o.lede!=null&&o.lede!==""?o.lede:lede;
+  return '<div'+ce("page:"+key)+'><h1 class="ptitle">'+esc(t)+'</h1><p class="lede">'+esc(l)+"</p></div>"}
+// click-to-edit wrapper attributes (only in edit mode)
+const ce=k=>S.edit?' class="clickedit" data-edit="'+esc(k)+'" title="Click to edit"':"";
 const ed=(kind,id,float)=>S.edit?'<button class="edit-chip'+(float?" float":"")+'" data-edit="'+esc(kind)+":"+esc(id||"")+'" type="button">'+ico("pencil")+"Edit</button>":"";
 const addCard=(kind,label,extra)=>S.edit?'<button class="addcard" data-new="'+esc(kind)+'"'+(extra?' data-preset="'+esc(extra)+'"':"")+' type="button">'+ico("plus")+'<span>'+esc(label)+"</span></button>":"";
 const draftTag=x=>x&&x.draft?' <span class="tag draft">Draft</span>':"";
@@ -164,10 +171,10 @@ V[""]=()=>{const s=D("site"),photos=D("photos"),pmap=Object.fromEntries(photos.m
   const building=D("projects").projects.filter(vis).find(x=>x.status==="building");
   const lastTrip=[...D("trips").trips.filter(vis)].sort(byDate)[0];
   const now=[reading&&["Reading "+reading.title,"#/library/"+reading.id,"var(--rose)"],watching&&["Watching "+watching.title,"#/library/"+watching.id,"var(--clay)"],building&&["Building "+building.name,"#/projects/"+building.id,"var(--accent)"],["Based in "+(s.location||"Charlotte"),"#/about","var(--green)"]].filter(Boolean);
-  const feedItems=homeFeed();
+  const feedItems=homeFeed();const nm=(()=>{const w=String(s.name||"Vansh Diora").trim().split(/\s+/);return[w[0],w.slice(1).join(" ")]})();
   return '<div class="wide page-in">'+
-  '<section class="hero"><div><h1><span class="ln"><span>Vansh</span></span><span class="ln"><span>Diora</span></span></h1>'+
-    '<p class="lede">'+esc(s.intro||"")+"</p>"+'<span class="sign" aria-hidden="true">Vansh</span>'+
+  '<section class="hero"><div><div'+ce("site:")+'><h1><span class="ln"><span>'+esc(nm[0])+'</span></span>'+(nm[1]?'<span class="ln"><span>'+esc(nm[1])+"</span></span>":"")+"</h1>"+
+    '<p class="lede">'+esc(s.intro||"")+"</p>"+'<span class="sign" aria-hidden="true">'+esc(s.signature||nm[0])+"</span></div>"+
     '<div class="nowline">'+now.map(([t,h,c])=>'<a href="'+h+'" style="--c:'+c+'"><i></i>'+esc(t)+"</a>").join("")+"</div>"+ed("site","",false)+"</div>"+
     '<div class="desk" id="desk" aria-label="A desk of photos you can move around"></div></section>'+
   '<div class="tabs" role="tablist">'+[["all","Everything"],["writing","Writing"],["experiences","Experiences"],["trips","Trips"],["library","Library"]].map(([k,l])=>'<button role="tab" data-ftab="'+k+'" class="'+((S.f.home||"all")===k?"on":"")+'">'+l+"</button>").join("")+"</div>"+
@@ -227,10 +234,10 @@ V.about=()=>{const a=D("about");const secs=(a.sections||[]).filter(x=>S.edit||!x
     return '<ul class="alist">'+it.map((i,n)=>'<li data-n="'+String(n+1).padStart(2,"0")+'">'+esc(i)+"</li>").join("")+"</ul>"};
   // strengths and weaknesses sit side by side
   const out=[];for(let i=0;i<secs.length;i++){const x=secs[i],y=secs[i+1];
-    const one=z=>'<section class="asec has-edit" id="s-'+esc(z.id)+'"><h2>'+esc(z.title)+(z.hidden?' <span class="tag draft">Hidden</span>':"")+"</h2>"+(z.note&&S.edit?'<p class="note">'+esc(z.note)+"</p>":"")+body(z)+ed("about-section",z.id,true)+"</section>";
+    const one=z=>'<section class="asec has-edit" id="s-'+esc(z.id)+'"><h2'+ce("about-section:"+z.id)+'>'+esc(z.title)+(z.hidden?' <span class="tag draft">Hidden</span>':"")+"</h2>"+(z.note&&S.edit?'<p class="note">'+esc(z.note)+"</p>":"")+body(z)+ed("about-section",z.id,true)+"</section>";
     if(x.id==="strengths"&&y&&y.id==="weaknesses"){out.push('<div class="pairs">'+one(x)+one(y)+"</div>");i++}else out.push(one(x))}
   return '<div class="wrap page-in" style="max-width:860px">'+
-   '<div class="about-top"><div><h1 class="ptitle">About <em>me</em></h1><div class="lede prose" style="margin-top:22px">'+md(a.intro)+"</div>"+ed("about-intro","",false)+'</div><div class="portrait">'+img(a.portrait,"Vansh")+"</div></div>"+
+   '<div class="about-top"><div><div'+ce("page:about")+'><h1 class="ptitle">'+aboutTitle()+'</h1></div><div'+ce("about-intro:")+'><div class="lede prose" style="margin-top:22px">'+md(a.intro)+"</div></div>"+ed("about-intro","",false)+'</div><div class="portrait">'+img(a.portrait,"Vansh")+"</div></div>"+
    '<div class="facts">'+(a.facts||[]).map(f=>"<div><small>"+esc(f.k)+"</small><b>"+esc(f.v)+"</b></div>").join("")+"</div>"+
    '<nav class="toc" aria-label="On this page">'+secs.map(x=>'<a href="#/about" data-jump="s-'+esc(x.id)+'">'+esc(x.title)+"</a>").join("")+(S.edit?'<a href="#/about" data-new="about-section">+ Section</a>':"")+"</nav>"+
    out.join("")+foot()+"</div>"};
@@ -245,7 +252,7 @@ function xItems(){const L=D("experiences").filter(vis).map(x=>({...x,_k:"x",href
   D("library").filter(x=>vis(x)&&x.review&&x.date).forEach(x=>L.push({id:x.id,type:x.kind,title:x.title,date:x.date,body:x.review,photos:[],cover:x.cover,creator:x.creator,_k:"lib",_it:x,href:"#/library/"+x.id,draft:x.draft}));
   return L.sort(byDate)}
 V.experiences=id=>{if(id)return entryView(id);const L=xItems();const cnt=t=>L.filter(x=>t==="all"||x.type===t||(t==="watch"&&(x.type==="movie"||x.type==="show"))).length;
-  return '<div class="wide page-in" style="max-width:980px"><header class="head"><h1 class="ptitle">Experiences</h1><p class="lede">Days, events, memories and reflections, plus what I thought of what I read and watched. Newest first.</p></header>'+
+  return '<div class="wide page-in" style="max-width:980px"><header class="head">'+PH("experiences","Experiences","Days, events, memories and reflections, plus what I thought of what I read and watched. Newest first.")+'</header>'+
    '<div class="filters">'+chips("x",[["all","All",cnt("all")],["reflection","Reflections",cnt("reflection")],["event","Events",cnt("event")],["memory","Memories",cnt("memory")],["book","Books",cnt("book")],["watch","Films & TV",cnt("watch")]],"all")+(S.edit?' <button class="btn primary sm" data-new="experience">'+ico("plus")+"New entry</button>":"")+"</div>"+
    '<div id="xlist"></div>'+foot()+"</div>"};
 refreshers.x=()=>{const el=$("#xlist");if(!el)return;const f=S.f.x||"all";
@@ -265,7 +272,7 @@ function prevNext(older,newer){if(!older&&!newer)return"";return '<nav class="pr
 /* ---------- WRITING */
 const CAT={money:["Money stories","green"],heard:["Stories I've heard","plum"],memory:["Memories","clay"],essay:["Essays","blue"]};
 V.writing=id=>{if(id)return postView(id);const L=D("writing").filter(vis);const c=k=>L.filter(x=>k==="all"||x.category===k).length;
-  return '<div class="wrap page-in"><header class="head"><h1 class="ptitle">Writing</h1><p class="lede">Money stories, stories I hear from other people, and memories. Longer things I want to think through properly.</p></header>'+
+  return '<div class="wrap page-in"><header class="head">'+PH("writing","Writing","Money stories, stories I hear from other people, and memories. Longer things I want to think through properly.")+'</header>'+
    '<div class="filters">'+chips("w",[["all","All",c("all")]].concat(Object.entries(CAT).map(([k,[l]])=>[k,l,c(k)])),"all")+(S.edit?' <button class="btn primary sm" data-new="post">'+ico("plus")+"New post</button>":"")+'</div><div id="wlist"></div>'+foot()+"</div>"};
 refreshers.w=()=>{const el=$("#wlist");if(!el)return;const f=S.f.w||"all";const L=D("writing").filter(vis).filter(x=>f==="all"||x.category===f).sort(byDate);
   if(!L.length){el.innerHTML='<div class="empty"><b>Nothing here yet</b>'+(S.edit?"Click New post to start one.":"The first story is coming.")+"</div>";return}
@@ -282,7 +289,7 @@ const tripDays=t=>(t.days||[]).length;
 const tripPhotos=t=>(t.days||[]).reduce((n,d)=>n+(d.photos||[]).length,0);
 function dateRange(a,b){if(!a)return"";const A=pd(a),B=pd(b);if(!B||a===b)return fmt(a);if(A.getFullYear()===B.getFullYear()&&A.getMonth()===B.getMonth())return MON[A.getMonth()].slice(0,3)+" "+A.getDate()+"–"+B.getDate()+", "+A.getFullYear();return fmt(a,"short")+" – "+fmt(b,"short")+", "+B.getFullYear()}
 V.trips=slug=>{if(slug)return tripView(slug);const T=D("trips"),L=T.trips.filter(vis).sort(byDate),st=T.states||[];
-  return '<div class="wide page-in"><header class="head"><h1 class="ptitle">Trips</h1><p class="lede">Everywhere I\'ve been, day by day, with photos and what I thought.</p>'+
+  return '<div class="wide page-in"><header class="head">'+PH("trips","Trips","Everywhere I\'ve been, day by day, with photos and what I thought.")+''+
    '<div class="states"><span><b>'+st.length+'</b><span class="sub">of 50 states</span></span><span class="bar"><i style="width:'+(st.length/50*100)+'%"></i></span>'+ed("states","",false)+'</div><div class="statechips">'+st.map(s=>"<span>"+esc(s)+"</span>").join("")+"</div></header>"+
    '<div class="mapbox"><div id="tripmap" style="height:100%"></div></div>'+
    '<div class="tripgrid">'+L.map(t=>'<a class="tripcard" href="#/trips/'+esc(t.slug)+'" data-slug="'+esc(t.slug)+'"><div class="ph">'+(tripCover(t)?img(tripCover(t),t.title):genBg(t.title))+'<div class="tt"><small>'+esc(t.place||"Trip")+"</small><b>"+esc(t.title)+"</b></div></div>"+
@@ -319,7 +326,7 @@ const ST={want:{book:"TO READ",movie:"TO WATCH",show:"TO WATCH"},doing:{book:"RE
 const KN={book:"Books",movie:"Films",show:"Shows"};
 V.library=id=>{const L=D("library").filter(vis);const c=(k,v)=>L.filter(x=>v==="all"||x[k]===v).length;
   if(id)setTimeout(()=>libDetail(id),60);
-  return '<div class="wide page-in"><header class="head"><h1 class="ptitle">Library</h1><p class="lede">What I\'m reading and watching, what I\'ve finished, and what\'s next. Click any of them for what I thought.</p></header>'+
+  return '<div class="wide page-in"><header class="head">'+PH("library","Library","What I\'m reading and watching, what I\'ve finished, and what\'s next. Click any of them for what I thought.")+'</header>'+
    '<div class="filters">'+chips("lk",[["all","Everything",c("kind","all")],["book","Books",c("kind","book")],["movie","Films",c("kind","movie")],["show","Shows",c("kind","show")]],"all")+chips("ls",[["all","Any"],["doing","In progress"],["done","Finished"],["want","Up next"]],"all")+(S.edit?' <button class="btn primary sm" data-new="library">'+ico("plus")+"Add</button>":"")+'</div><div id="llist"></div>'+foot()+"</div>"};
 refreshers.lk=refreshers.ls=()=>{const el=$("#llist");if(!el)return;const k=S.f.lk||"all",s=S.f.ls||"all";const ord={doing:0,want:1,done:2};
   const L=D("library").filter(vis).filter(x=>(k==="all"||x.kind===k)&&(s==="all"||x.status===s)).sort((a,b)=>(ord[a.status]-ord[b.status])||((pd(b.date)||0)-(pd(a.date)||0)));
@@ -333,7 +340,7 @@ function libDetail(id){const x=D("library").find(y=>y.id===id&&vis(y));if(!x)ret
 /* ---------- PROJECTS */
 const PS={live:["Live","green"],building:["Building","clay"],done:["Done","blue"],planned:["Planned","plum"]};
 V.projects=id=>{if(id)return projectView(id);const P=D("projects"),L=P.projects.filter(vis),M=(P.milestones||[]);
-  return '<div class="wrap page-in" style="max-width:860px"><header class="head"><h1 class="ptitle">Projects</h1><p class="lede">Things I\'ve built, am building, and want to build, plus the milestones I\'m proud of.</p></header>'+
+  return '<div class="wrap page-in" style="max-width:860px"><header class="head">'+PH("projects","Projects","Things I\'ve built, am building, and want to build, plus the milestones I\'m proud of.")+'</header>'+
    '<div class="plist" id="plist">'+L.map(p=>'<a class="prow" href="#/projects/'+esc(p.id)+'" data-prev="'+esc(p.cover||"")+'" data-name="'+esc(p.name)+'"><span class="ic" style="--h:'+hue(p.name)+'">'+(p.icon?'<img src="'+esc(p.icon)+'" alt="">':esc(p.name[0]))+"</span><span><b>"+esc(p.name)+draftTag(p)+"</b><small>"+esc(p.desc)+'</small></span><span class="tag '+(PS[p.status]||["",""])[1]+'">'+(PS[p.status]||[p.status])[0]+'</span><span class="yr">'+esc(p.year||"")+"</span></a>").join("")+"</div>"+
    (S.edit?'<div style="margin-top:12px">'+addCard("project","New project")+"</div>":"")+
    '<div class="sec-row"><h2>Milestones</h2>'+(S.edit?'<button class="btn sm" data-new="milestone">'+ico("plus")+"Add</button>":"")+'</div><ol class="miles">'+M.map((m,i)=>'<li class="has-edit"><small>'+esc(/^\d{4}-\d{2}/.test(m.date)?fmt(m.date):m.date)+"</small><b>"+esc(m.title)+"</b>"+(m.body?"<p>"+esc(m.body)+"</p>":"")+ed("milestone",String(i),true)+"</li>").join("")+"</ol>"+
@@ -349,7 +356,7 @@ function projectView(id){const p=D("projects").projects.find(x=>x.id===id&&vis(x
 
 /* ---------- QUOTES */
 V.quotes=()=>{const L=D("quotes").filter(vis);const cols=["var(--note1)","var(--note2)","var(--note3)","var(--note4)","var(--note5)"],pins=["var(--rose)","var(--accent)","var(--green)","var(--clay)","var(--plum)"];
-  return '<div class="wide page-in"><header class="head"><h1 class="ptitle">Quotes</h1><p class="lede">Lines that stopped me: who said them, and where I found them.</p>'+(S.edit?'<p style="margin-top:16px"><button class="btn primary sm" data-new="quote">'+ico("plus")+"Pin a quote</button></p>":L.length>2?'<p style="margin-top:16px"><button class="btn sm" id="shuffle">Shuffle the board</button></p>':"")+"</header>"+
+  return '<div class="wide page-in"><header class="head">'+PH("quotes","Quotes","Lines that stopped me: who said them, and where I found them.")+''+(S.edit?'<p style="margin-top:16px"><button class="btn primary sm" data-new="quote">'+ico("plus")+"Pin a quote</button></p>":L.length>2?'<p style="margin-top:16px"><button class="btn sm" id="shuffle">Shuffle the board</button></p>':"")+"</header>"+
    (L.length?'<div class="board" id="board">'+L.map(q=>{const h=hash(q.id);return '<figure class="qnote has-edit" data-id="'+esc(q.id)+'" style="--c:'+cols[h%5]+";--pin:"+pins[(h>>3)%5]+";--r:"+((h%7)-3)*.8+'deg"><q>'+esc(q.text)+"</q>"+draftTag(q)+'<figcaption><div class="who">— '+esc(q.who||"")+"</div>"+(q.source?'<div class="src">'+esc(q.source)+(q.date?", "+fmt(q.date,"short"):"")+"</div>":"")+"</figcaption>"+ed("quote",q.id,true)+"</figure>"}).join("")+"</div>":'<div class="empty"><b>The board is empty</b>'+(S.edit?"Pin your first quote.":"Quotes coming soon.")+"</div>")+foot()+"</div>"};
 function setupQuotes(){const b=$("#shuffle"),board=$("#board");if(!b||!board)return;b.onclick=()=>{const ns=$$(".qnote",board);const first=new Map(ns.map(n=>[n,n.getBoundingClientRect()]));
   ns.sort(()=>Math.random()-.5).forEach(n=>{n.style.setProperty("--r",(Math.random()*6-3).toFixed(1)+"deg");board.appendChild(n)});
@@ -359,7 +366,7 @@ function setupQuotes(){const b=$("#shuffle"),board=$("#board");if(!b||!board)ret
 function allPhotos(){const L=D("photos").map(p=>({src:p.src,caption:[p.caption,p.place,p.year].filter(Boolean).join(", "),year:p.year,id:p.id}));
   D("trips").trips.filter(x=>!x.draft||S.edit).forEach(t=>(t.days||[]).forEach(d=>(d.photos||[]).forEach(p=>L.push({src:p.src||p,caption:[p.caption,t.title].filter(Boolean).join(", "),year:(d.date||t.start||"").slice(0,4)}))));return L}
 V.photos=()=>{const L=allPhotos();
-  return '<div class="wide page-in"><header class="head"><h1 class="ptitle">Photos</h1><p class="lede">Moments worth keeping. Click any photo to see it bigger.</p>'+(S.edit?'<p style="margin-top:16px"><button class="btn primary sm" data-new="photo">'+ico("plus")+"Add photos</button></p>":"")+"</header>"+
+  return '<div class="wide page-in"><header class="head">'+PH("photos","Photos","Moments worth keeping. Click any photo to see it bigger.")+''+(S.edit?'<p style="margin-top:16px"><button class="btn primary sm" data-new="photo">'+ico("plus")+"Add photos</button></p>":"")+"</header>"+
    '<div class="masonry" id="masonry">'+L.map((p,i)=>'<figure class="has-edit" data-k="'+i+'">'+img(p.src,p.caption)+(p.caption?"<figcaption>"+esc(p.caption)+"</figcaption>":"")+(p.id?ed("photo",p.id,true):"")+"</figure>").join("")+"</div>"+foot()+"</div>"};
 function setupPhotos(){const m=$("#masonry");if(!m)return;const L=allPhotos();m.addEventListener("click",e=>{if(e.target.closest(".edit-chip"))return;const f=e.target.closest("figure");if(f)lightbox(L,+f.dataset.k)})}
 
@@ -407,7 +414,7 @@ async function load(){await Promise.all(FILES.map(async f=>{try{const r=await fe
 async function detectEditor(){try{const r=await fetch("api/ping",{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(!j.ok)return;
   await new Promise((res,rej)=>{const s=document.createElement("script");s.src="assets/js/edit.js?v="+Date.now();s.onload=res;s.onerror=rej;document.body.appendChild(s)});
   S.canEdit=true;try{S.edit=localStorage.getItem("vd-edit")==="1"}catch(e){}}catch(e){}}
-window.VD={S,D,esc,md,fmt,pd,ico,toast,render:()=>render(true),modal,mkMap,lightbox,hue,cover,FILES,excerpt};
+window.VD={PAGEDEF,S,D,esc,md,fmt,pd,ico,toast,render:()=>render(true),modal,mkMap,lightbox,hue,cover,FILES,excerpt};
 (async()=>{renderRail();await Promise.all([load(),detectEditor()]);
   let own=null;try{own=localStorage.getItem("vd-palette")}catch(e){}const sp=(S.data.site&&S.data.site.palette)||"porcelain";try{localStorage.setItem("vd-site-palette",sp)}catch(e){}if(!own&&curPal()!==sp)document.documentElement.dataset.palette=sp;syncThemeColor();
   render(true)})();

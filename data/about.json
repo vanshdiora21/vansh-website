@@ -1,6 +1,6 @@
 {
   "portrait": "media/photos/v01.jpg",
-  "intro": "I'm 22, from Vile Parle in Bombay, and living alone in a one-bedroom in Uptown Charlotte. I think of myself as extroverted, friendly and an oversharer with the people I know. Since moving here I've found it hard to meet new people. Maybe it's that, or maybe I'm just enjoying time with myself.\n\nI have my whole life ahead of me, and I'm using this time to work out what I like and what I don't, and to go on adventures.",
+  "intro": "I'm 22, from Vile Parle in Bombay, and living in Uptown Charlotte. \nI think of myself as a friendly, multitalented and curious person who loves learning about new things and looking at life from different perspectives. \nSince moving to Charlotte, I have surprisingly found joy in spending time with myself which I did not expect earlier. \n\nI have my whole life ahead of me, and I'm using this time to work out what I like and what I don't, and to go on as many adventures as I can. ",
   "facts": [
     {
       "k": "Based in",
@@ -16,7 +16,7 @@
     },
     {
       "k": "Work",
-      "v": "Investment analyst, Martello Re"
+      "v": "Investment analyst in Asset Allocation, Martello Re"
     }
   ],
   "sections": [
@@ -25,7 +25,7 @@
       "title": "Now",
       "kind": "text",
       "hidden": false,
-      "text": "Year one of working in the US. Living in Uptown Charlotte, building the Mafia app for my friends, studying for CFA Level I in May, and planning a move to New York around the end of August 2027. I want to switch into markets, private equity or a hedge fund."
+      "text": "Year one of working in the US - Learning how to present myself, communicate, understand goals and adjust to working conditions. \nLiving in Uptown Charlotte and exploring charlotte, near cities and states as much as I can. \nCurrently focusing on two tasks: Stock allocation & Trading and building apps and publishing on the App Store(App 1 already deployed). \n\nAlso will start studying for CFA Level 1 in May."
     },
     {
       "id": "strengths",
@@ -34,12 +34,10 @@
       "hidden": false,
       "note": "First draft, from what I've said so far. Rewrite these in your own words.",
       "items": [
-        "Extroverted and friendly with my people",
-        "I build and ship. Bol Mat is on the App Store",
-        "I love setting up systems and perfecting routines",
-        "I say yes to adventure and high-adrenaline things",
-        "I like learning new skills"
-      ]
+        "I like perfecting and executing routines.",
+        "I like working on myself."
+      ],
+      "text": ""
     },
     {
       "id": "weaknesses",
@@ -92,12 +90,12 @@
       "items": [
         "Know what I want to pursue for the rest of my life",
         "Move to New York",
-        "Make real friends here",
         "Travel the US, as many states as I can now that I have a car",
-        "Scuba diving, paragliding, and every high-adrenaline thing I can",
+        "Scuba diving(certification), paragliding(certification), skiing.",
         "Read every book I own",
         "Live life exhilaratingly"
-      ]
+      ],
+      "note": ""
     },
     {
       "id": "someday",
@@ -176,9 +174,9 @@
       "items": [
         "Vegetarian: no eggs, no meat, no fish",
         "I did karate for four years",
-        "I flew to the US twice a year for robotics as a kid",
         "12 states so far, and counting"
-      ]
+      ],
+      "note": ""
     }
   ]
 }

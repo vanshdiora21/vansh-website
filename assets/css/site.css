@@ -524,3 +524,8 @@ h2.sec{font-size:clamp(24px,3vw,30px);margin:clamp(44px,7vw,72px) 0 16px}
 .tripedit{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px;padding:14px 16px;border:1px dashed var(--line2);border-radius:16px;background:var(--paper)}
 .tripedit .sub{color:var(--muted);font-size:13.5px}
 .dayedit{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+
+/* ---------- round 3: click anything to edit (edit mode only) */
+.clickedit{cursor:text;border-radius:12px;outline:1.5px dashed transparent;outline-offset:8px;transition:outline-color .2s,background-color .2s}
+.clickedit:hover{outline-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 35%,transparent)}
+h2.clickedit{outline-offset:4px}

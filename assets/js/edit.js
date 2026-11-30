@@ -118,7 +118,9 @@ const K={
   "about-intro":{file:"about",title:"About: intro",single:()=>D("about"),
     fields:[["portrait","photo","Portrait"],["intro","md","Intro"],["facts","facts","Quick facts","one per line, like: Based in: Charlotte, NC"]],after:()=>"#/about"},
   site:{file:"site",title:"Home page",single:()=>D("site"),
-    fields:[["name","text","Name"],["intro","textarea","Intro on the home page"],["location","text","Location"],["deskPhotos","deskphotos","Photos on the desk","pick up to 5"],["links","links","Links","one per line, like: LinkedIn: https://…"]],after:()=>"#/"},
+    fields:[["row",[["name","text","Name (first word on line one, the rest in italics)"],["signature","text","Signature"]]],["intro","textarea","Intro on the home page"],["location","text","Location"],["deskPhotos","deskphotos","Photos on the desk","pick up to 5"],["links","links","Links","one per line, like: LinkedIn: https://…"]],after:()=>"#/"},
+  page:{file:"site",title:"Page heading",single:()=>{const st=D("site");st.pages=st.pages||{};const d=VD.PAGEDEF[curPage]||{};const o=st.pages[curPage]=st.pages[curPage]||{};if(!o.title)o.title=d.title||"";if(o.lede==null||o.lede==="")o.lede=d.lede||"";return o},
+    fields:[["title","big","Title"],["lede","textarea","The line under it"]],after:()=>location.hash||"#/"},
   states:{file:"trips",title:"States I've been to",single:()=>D("trips"),fields:[["states","lines","States","one per line"]],after:()=>"#/trips"},
 };
 
@@ -162,7 +164,8 @@ function dayBox(d,i){return '<details class="daybox" data-day="'+i+'"'+(d._open?
   '<div class="fld"><span class="lab">Photos</span><div class="drop" data-photos="day'+i+'">Drop photos for Day '+(i+1)+'</div><div class="thumbs" data-thumbs="day'+i+'">'+thumbs(d.photos||[],"day"+i)+"</div></div></div></details>"}
 
 /* ---------- open the editor */
-function open(k,id,preset){const def=K[k];if(!def)return;kind=k;isNew=!id&&!def.single;
+let curPage="";
+function open(k,id,preset){const def=K[k];if(!def)return;kind=k;if(k==="page")curPage=id;isNew=!id&&!def.single;
   if(def.single)draft=clone(def.single());
   else if(id!=null&&id!==""){const list=def.list();const it=def.key?list.find(x=>x[def.key]===id):list[+id];if(!it)return toast("Couldn't find that");draft=clone(it);origKey=id}
   else{draft=def.blank(preset);origKey=null}
@@ -270,7 +273,7 @@ async function findCover(){if(draft.kind!=="book")return toast("Automatic covers
     if(!d||!d.cover_i)return toast("No cover found. Paste one instead.");draft.cover="https://covers.openlibrary.org/b/id/"+d.cover_i+"-L.jpg";if(!draft.creator&&d.author_name)draft.creator=d.author_name[0];if(!draft.year&&d.first_publish_year)draft.year=String(d.first_publish_year);draw();toast("Cover found")}catch(e){toast("Couldn't reach Open Library")}}
 
 /* ---------- banner + publish */
-function bar(){return '<div class="ebar"><b>Editing</b><span>Click Edit on anything, or the + buttons, to add. Changes save to your files.</span><span class="sp"></span><button class="btn sm" id="pubBtn" type="button">Publish to the web</button><button class="btn sm" id="viewBtn" type="button">Preview as visitor</button></div>'}
+function bar(){return '<div class="ebar"><b>Editing</b><span>Click any text, or an Edit button, to change it. Use the + buttons to add. Changes save to your files.</span><span class="sp"></span><button class="btn sm" id="pubBtn" type="button">Publish to the web</button><button class="btn sm" id="viewBtn" type="button">Preview as visitor</button></div>'}
 document.addEventListener("click",async e=>{
   if(e.target.closest("#viewBtn")){$("#editBtn")?.click();return}
   if(e.target.closest("#pubBtn")){const close=VD.modal('<div style="padding:26px 24px 8px"><h2 style="font-size:28px">Publish</h2><p class="sub" style="margin:8px 0 16px">This saves a snapshot with git and pushes it to GitHub, so the public site updates in a minute or two.</p><div style="display:flex;gap:8px"><button class="btn primary" id="pubGo">Publish now</button></div></div><div class="pubout" id="pubOut" hidden></div>');
