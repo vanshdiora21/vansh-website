@@ -97,11 +97,19 @@
       "place": "Utah",
       "start": "2026-10-14",
       "end": "2026-10-18",
-      "cover": "",
+      "cover": "media/trips/salt-lake-city-trip-1/9962f8cf-61b8-40a4-afc8-38b61ebd8995-1-102-o.jpg",
       "lat": 40.71751,
       "lng": -111.89644,
-      "summary": "Day trip to Antelope island - Saw Bisons upclose. \nCelebrated the new house with champagne\nWalked around downtown and explored creek city mall\nBought onn shoes\nWalked around the Mormon chuches and monuments\nWent to a history of the church of mormon. \nSae the utah state capital building\nWent to china town\nRented a tesla model Y.\nWent to cottonwood canyon - drove around to the top. \nWent for dinner to Matteo. \nWent to cupla coffee\n\n",
-      "days": [],
+      "summary": "",
+      "days": [
+        {
+          "date": "2026-10-14",
+          "title": "Whole trip",
+          "places": [],
+          "body": "Day trip to Antelope island - Saw Bisons upclose. \nCelebrated the new house with champagne\nWalked around downtown and explored creek city mall\nBought onn shoes\nWalked around the Mormon chuches and monuments\nWent to a history of the church of mormon. \nSae the utah state capital building\nWent to china town\nRented a tesla model Y.\nWent to cottonwood canyon - drove around to the top. \nWent for dinner to Matteo. \nWent to cupla coffee",
+          "photos": []
+        }
+      ],
       "draft": false
     }
   ]
