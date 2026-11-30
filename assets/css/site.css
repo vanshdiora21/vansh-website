@@ -529,3 +529,25 @@ h2.sec{font-size:clamp(24px,3vw,30px);margin:clamp(44px,7vw,72px) 0 16px}
 .clickedit{cursor:text;border-radius:12px;outline:1.5px dashed transparent;outline-offset:8px;transition:outline-color .2s,background-color .2s}
 .clickedit:hover{outline-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 35%,transparent)}
 h2.clickedit{outline-offset:4px}
+
+/* ---------- round 4: trip photo dump, gadgets */
+.dump{margin-top:clamp(40px,6vw,70px)}
+.dump .sec-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.dump .sec-row .btn{margin-left:auto}
+.dump .sec-row .btn svg{width:16px;height:16px}
+.dumphint{color:var(--muted);font-size:14px;margin:0 0 16px}
+body.dropping::after{content:"Drop photos to add them";position:fixed;inset:14px;z-index:70;display:grid;place-items:center;border:2px dashed var(--accent);border-radius:24px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--accent);font:500 28px var(--display);pointer-events:none}
+.dayblock.droptarget .daycard{outline:3px solid var(--accent);outline-offset:3px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .45s var(--spring),box-shadow .35s}
+.gcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-hi)}
+.gph{position:relative;aspect-ratio:4/3;background:var(--bg2);overflow:hidden}
+.gph img,.gph .gen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gcard:hover .gph img{transform:scale(1.05)}
+.gph .gl{position:absolute;inset:0;display:grid;place-items:center;font:400 72px var(--display);color:rgba(255,255,255,.92);text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.gtx{padding:16px 18px 18px;display:grid;gap:6px}
+.gtx small{color:var(--muted);font-size:12.5px}
+.gtx b{font:500 22px/1.15 var(--display);letter-spacing:-.01em}
+.gtx .prose{font-size:16px}
+.gtx .prose p{margin:0}
+.glink{font-size:14px;color:var(--accent);justify-self:start}

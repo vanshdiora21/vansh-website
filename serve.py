@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 MEDIA = os.path.join(ROOT, "media")
 BACKUPS = os.path.join(ROOT, ".backups")
-FILES = {"site", "about", "experiences", "writing", "trips", "library", "projects", "quotes", "photos"}
+FILES = {"site", "about", "experiences", "writing", "trips", "library", "projects", "quotes", "photos", "gadgets"}
 MAX_UPLOAD = 30 * 1024 * 1024
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic"}
 

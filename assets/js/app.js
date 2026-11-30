@@ -7,8 +7,8 @@
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const FILES=["site","about","experiences","writing","trips","library","projects","quotes","photos"];
-const DEFAULTS={site:{},about:{sections:[]},experiences:[],writing:[],trips:{states:[],trips:[]},library:[],projects:{projects:[],milestones:[]},quotes:[],photos:[]};
+const FILES=["site","about","experiences","writing","trips","library","projects","quotes","photos","gadgets"];
+const DEFAULTS={site:{},about:{sections:[]},experiences:[],writing:[],trips:{states:[],trips:[]},library:[],projects:{projects:[],milestones:[]},quotes:[],photos:[],gadgets:[]};
 const S={data:{},edit:false,canEdit:false,f:{},maps:[],cleanup:[]};
 const D=k=>S.data[k]??DEFAULTS[k];
 const vis=x=>x&&(S.edit||!x.draft);
@@ -47,6 +47,7 @@ const IC={
   arrow:'<path d="M7 17 17 7M8.5 7H17v8.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   left:'<path d="M15 5l-7 7 7 7"/>',
+  gadgets:'<rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2.5 19h19"/>',
   pin:'<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
 };
 const ico=(k,cls)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(cls?' class="'+cls+'"':"")+">"+IC[k]+"</svg>";
@@ -57,15 +58,15 @@ const NAV=[
   ["","Home","home","var(--accent)"],
   ["about","About","about","var(--sky)"],
   ["experiences","Experiences","experiences","var(--green)"],
-  ["writing","Writing","writing","var(--plum)"],
   ["trips","Trips","trips","var(--clay)"],
   ["library","Library","library","var(--rose)"],
   ["projects","Projects","projects","var(--accent)"],
   ["quotes","Quotes","quotes","var(--green)"],
   ["photos","Photos","photos","var(--sky)"],
+  ["gadgets","Gadgets","gadgets","var(--plum)"],
 ];
 function renderRail(){
-  const cur=route()[0]||"";
+  let cur=route()[0]||"";if(cur==="writing")cur="experiences";
   $("#rail").innerHTML=NAV.map(([r,l,i])=>'<a href="#/'+r+'" class="'+(cur===r?"on":"")+'" aria-label="'+l+'"'+(cur===r?' aria-current="page"':"")+">"+ico(i)+'<span class="tip">'+l+"</span></a>").join("")+
     '<span class="sep"></span><button id="searchBtn" aria-label="Search">'+ico("search")+'<span class="tip">Search<kbd>⌘K</kbd></span></button>'+
     '<button id="palBtn" aria-label="Colours" aria-haspopup="true"><span class="palico"></span><span class="tip">Colours</span></button>'+
@@ -177,14 +178,14 @@ V[""]=()=>{const s=D("site"),photos=D("photos"),pmap=Object.fromEntries(photos.m
     '<p class="lede">'+esc(s.intro||"")+"</p>"+'<span class="sign" aria-hidden="true">'+esc(s.signature||nm[0])+"</span></div>"+
     '<div class="nowline">'+now.map(([t,h,c])=>'<a href="'+h+'" style="--c:'+c+'"><i></i>'+esc(t)+"</a>").join("")+"</div>"+ed("site","",false)+"</div>"+
     '<div class="desk" id="desk" aria-label="A desk of photos you can move around"></div></section>'+
-  '<div class="tabs" role="tablist">'+[["all","Everything"],["writing","Writing"],["experiences","Experiences"],["trips","Trips"],["library","Library"]].map(([k,l])=>'<button role="tab" data-ftab="'+k+'" class="'+((S.f.home||"all")===k?"on":"")+'">'+l+"</button>").join("")+"</div>"+
+  '<div class="tabs" role="tablist">'+[["all","Everything"],["experiences","Experiences"],["trips","Trips"],["library","Library"]].map(([k,l])=>'<button role="tab" data-ftab="'+k+'" class="'+((S.f.home||"all")===k?"on":"")+'">'+l+"</button>").join("")+"</div>"+
   '<div class="feed" id="homeFeed">'+feedHTML(feedItems)+"</div>"+
   '<div class="sec-row"><h2>Look around</h2></div><div class="rooms">'+NAV.slice(1).map(([r,l,i,c])=>'<a class="room" href="#/'+r+'" style="--c:'+c+'">'+ico(i)+"<b>"+l+'</b><small>'+esc(roomBlurb(r))+'</small><span class="ct">'+roomCount(r)+"</span></a>").join("")+"</div>"+
   foot()+"</div>"};
-function roomBlurb(r){return{about:"Who I am, what I'm good at, what I'm working on",experiences:"Days, events, memories, and what I thought of what I watched and read",writing:"Money stories, stories I've heard, memories",trips:"Every trip, day by day, on a map",library:"Books, films and shows, with what I thought",projects:"Things I've built and milestones",quotes:"Lines that stopped me, and where I found them",photos:"Moments worth keeping"}[r]||""}
-function roomCount(r){const n={experiences:D("experiences").filter(vis).length,writing:D("writing").filter(vis).length,trips:D("trips").trips.filter(vis).length,library:D("library").filter(vis).length,projects:D("projects").projects.filter(vis).length,quotes:D("quotes").filter(vis).length,photos:D("photos").length}[r];return n==null?"":n}
+function roomBlurb(r){return{about:"Who I am, what I'm good at, what I'm working on",experiences:"Days, events, memories, longer stories, and what I thought of what I read and watched",gadgets:"The things I use every day, and what I want next",writing:"Money stories, stories I've heard, memories",trips:"Every trip, day by day, on a map",library:"Books, films and shows, with what I thought",projects:"Things I've built and milestones",quotes:"Lines that stopped me, and where I found them",photos:"Moments worth keeping"}[r]||""}
+function roomCount(r){const n={gadgets:D("gadgets").filter(vis).length,experiences:D("experiences").filter(vis).length+D("writing").filter(vis).length,writing:D("writing").filter(vis).length,trips:D("trips").trips.filter(vis).length,library:D("library").filter(vis).length,projects:D("projects").projects.filter(vis).length,quotes:D("quotes").filter(vis).length,photos:D("photos").length}[r];return n==null?"":n}
 function homeFeed(){const I=[];
-  D("writing").filter(vis).forEach(x=>I.push({g:"writing",k:"Writing",t:x.title,s:x.subtitle,d:x.date,h:"#/writing/"+x.id,dr:x.draft}));
+  D("writing").filter(vis).forEach(x=>I.push({g:"experiences",k:"Writing",t:x.title,s:x.subtitle,d:x.date,h:"#/writing/"+x.id,dr:x.draft}));
   D("experiences").filter(vis).forEach(x=>I.push({g:"experiences",k:x.type||"Entry",t:x.title,s:excerpt(x.body,90),d:x.date,h:"#/experiences/"+x.id,dr:x.draft}));
   D("trips").trips.filter(vis).forEach(x=>I.push({g:"trips",k:"Trip",t:x.title,s:x.subtitle||x.place,d:x.start,h:"#/trips/"+x.slug,dr:x.draft}));
   D("library").filter(vis).forEach(x=>I.push({g:"library",k:{book:"Book",movie:"Film",show:"Show"}[x.kind]||"Library",t:x.title,s:x.review?excerpt(x.review,90):[x.creator,{want:"On the list",doing:"In progress",done:"Finished"}[x.status]].filter(Boolean).join(" · "),d:x.date,h:"#/library/"+x.id,dr:x.draft}));
@@ -247,13 +248,14 @@ function setupAbout(){const toc=$(".toc");if(!toc)return;
   $$(".asec").forEach(s=>io.observe(s));S.cleanup.push(()=>io.disconnect())}
 
 /* ---------- EXPERIENCES */
-const XT={reflection:["Reflection","blue"],event:["Event","clay"],memory:["Memory","plum"],book:["Book","rose"],movie:["Film","sky"],show:["Show","sky"]};
+const XT={money:["Money story","green"],heard:["Story I heard","plum"],essay:["Essay","blue"],reflection:["Reflection","blue"],event:["Event","clay"],memory:["Memory","plum"],book:["Book","rose"],movie:["Film","sky"],show:["Show","sky"]};
 function xItems(){const L=D("experiences").filter(vis).map(x=>({...x,_k:"x",href:"#/experiences/"+x.id}));
+  D("writing").filter(vis).forEach(x=>L.push({...x,type:x.category||"essay",photos:x.cover?[x.cover]:[],_k:"w",href:"#/writing/"+x.id,mins:Math.max(1,Math.round(words(x.body)/220))}));
   D("library").filter(x=>vis(x)&&x.review&&x.date).forEach(x=>L.push({id:x.id,type:x.kind,title:x.title,date:x.date,body:x.review,photos:[],cover:x.cover,creator:x.creator,_k:"lib",_it:x,href:"#/library/"+x.id,draft:x.draft}));
   return L.sort(byDate)}
 V.experiences=id=>{if(id)return entryView(id);const L=xItems();const cnt=t=>L.filter(x=>t==="all"||x.type===t||(t==="watch"&&(x.type==="movie"||x.type==="show"))).length;
-  return '<div class="wide page-in" style="max-width:980px"><header class="head">'+PH("experiences","Experiences","Days, events, memories and reflections, plus what I thought of what I read and watched. Newest first.")+'</header>'+
-   '<div class="filters">'+chips("x",[["all","All",cnt("all")],["reflection","Reflections",cnt("reflection")],["event","Events",cnt("event")],["memory","Memories",cnt("memory")],["book","Books",cnt("book")],["watch","Films & TV",cnt("watch")]],"all")+(S.edit?' <button class="btn primary sm" data-new="experience">'+ico("plus")+"New entry</button>":"")+"</div>"+
+  return '<div class="wide page-in" style="max-width:980px"><header class="head">'+PH("experiences","Experiences","Days, events, memories and reflections, longer stories I want to think through, and what I thought of what I read and watched. Newest first.")+'</header>'+
+   '<div class="filters">'+chips("x",[["all","All",cnt("all")],["reflection","Reflections",cnt("reflection")],["event","Events",cnt("event")],["memory","Memories",cnt("memory")],["money","Money stories",cnt("money")],["heard","Stories I've heard",cnt("heard")],["essay","Essays",cnt("essay")],["book","Books",cnt("book")],["watch","Films & TV",cnt("watch")]].filter(c=>c[0]==="all"||c[2]>0||["reflection","event","memory"].includes(c[0])),"all")+(S.edit?' <button class="btn primary sm" data-new="experience">'+ico("plus")+'New entry</button> <button class="btn sm" data-new="post">'+ico("plus")+"New long post</button>":"")+"</div>"+
    '<div id="xlist"></div>'+foot()+"</div>"};
 refreshers.x=()=>{const el=$("#xlist");if(!el)return;const f=S.f.x||"all";
   const L=xItems().filter(x=>f==="all"||x.type===f||(f==="watch"&&(x.type==="movie"||x.type==="show")));
@@ -261,7 +263,7 @@ refreshers.x=()=>{const el=$("#xlist");if(!el)return;const f=S.f.x||"all";
   const groups=[];L.forEach(x=>{const d=pd(x.date);const k=d?d.getFullYear()+"-"+d.getMonth():"undated";let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,d,items:[]});g.items.push(x)});
   el.innerHTML='<div class="months">'+groups.map(g=>'<section class="month"><h3>'+(g.d?"<b>"+MON[g.d.getMonth()]+"</b>"+g.d.getFullYear():"<b>Undated</b>")+'</h3><div class="list">'+g.items.map(x=>{const d=pd(x.date),t=XT[x.type]||[x.type,""];
     const thumbs=x._k==="lib"?'<div class="th" style="width:50px">'+cover(x._it)+"</div>":(x.photos||[]).length?'<div class="th">'+x.photos.slice(0,3).map(p=>img(p.src||p,"")).join("")+"</div>":"";
-    return '<a class="xcard" href="'+esc(x.href)+'"><div class="d"><b>'+(d&&hasDay(x.date)?d.getDate():"·")+"</b><small>"+(d?MON[d.getMonth()].slice(0,3):"")+'</small></div><div><span class="tag '+t[1]+'">'+esc(t[0])+"</span>"+draftTag(x)+(x.place?' <span class="sub small">'+esc(x.place)+"</span>":"")+(x.creator?' <span class="sub small">'+esc(x.creator)+"</span>":"")+"<h4>"+esc(x.title)+"</h4><p>"+esc(excerpt(x.body,200))+"</p></div>"+thumbs+"</a>"}).join("")+"</div></section>").join("")+"</div>"};
+    return '<a class="xcard" href="'+esc(x.href)+'"><div class="d"><b>'+(d&&hasDay(x.date)?d.getDate():"·")+"</b><small>"+(d?MON[d.getMonth()].slice(0,3):"")+'</small></div><div><span class="tag '+t[1]+'">'+esc(t[0])+"</span>"+draftTag(x)+(x.place?' <span class="sub small">'+esc(x.place)+"</span>":"")+(x.creator?' <span class="sub small">'+esc(x.creator)+"</span>":"")+(x.mins?' <span class="sub small">'+x.mins+" min read</span>":"")+"<h4>"+esc(x.title)+"</h4><p>"+esc(excerpt(x.body,200))+"</p></div>"+thumbs+"</a>"}).join("")+"</div></section>").join("")+"</div>"};
 function entryView(id){const L=xItems().filter(x=>x._k==="x"),i=L.findIndex(x=>x.id===id),x=L[i];if(!x)return notFound();const t=XT[x.type]||[x.type,""];
   const ph=(x.photos||[]).map(p=>typeof p==="string"?{src:p,caption:""}:p);
   return '<div class="wrap page-in"><a class="back" href="#/experiences">'+ico("left")+'Experiences</a><header class="article-head"><div class="meta"><span class="tag '+t[1]+'">'+esc(t[0])+"</span>"+draftTag(x)+"<span>"+fmt(x.date)+"</span>"+(x.place?"<span>"+ico("pin").replace("<svg",'<svg style="width:14px;height:14px;vertical-align:-2px"')+" "+esc(x.place)+"</span>":"")+ed("experience",x.id)+"</div><h1>"+esc(x.title)+"</h1></header>"+
@@ -271,7 +273,7 @@ function prevNext(older,newer){if(!older&&!newer)return"";return '<nav class="pr
 
 /* ---------- WRITING */
 const CAT={money:["Money stories","green"],heard:["Stories I've heard","plum"],memory:["Memories","clay"],essay:["Essays","blue"]};
-V.writing=id=>{if(id)return postView(id);const L=D("writing").filter(vis);const c=k=>L.filter(x=>k==="all"||x.category===k).length;
+V.writing=id=>{if(id)return postView(id);return V.experiences();const L=D("writing").filter(vis);const c=k=>L.filter(x=>k==="all"||x.category===k).length;
   return '<div class="wrap page-in"><header class="head">'+PH("writing","Writing","Money stories, stories I hear from other people, and memories. Longer things I want to think through properly.")+'</header>'+
    '<div class="filters">'+chips("w",[["all","All",c("all")]].concat(Object.entries(CAT).map(([k,[l]])=>[k,l,c(k)])),"all")+(S.edit?' <button class="btn primary sm" data-new="post">'+ico("plus")+"New post</button>":"")+'</div><div id="wlist"></div>'+foot()+"</div>"};
 refreshers.w=()=>{const el=$("#wlist");if(!el)return;const f=S.f.w||"all";const L=D("writing").filter(vis).filter(x=>f==="all"||x.category===f).sort(byDate);
@@ -279,14 +281,14 @@ refreshers.w=()=>{const el=$("#wlist");if(!el)return;const f=S.f.w||"all";const 
   const ys={};L.forEach(x=>{const y=pd(x.date)?.getFullYear()||"—";(ys[y]=ys[y]||[]).push(x)});
   el.innerHTML='<div class="posts">'+Object.keys(ys).sort((a,b)=>b-a).map(y=>'<div class="year"><span>'+y+"</span><div>"+ys[y].map(x=>'<a class="post" href="#/writing/'+esc(x.id)+'"><b>'+esc(x.title)+draftTag(x)+"</b>"+(x.subtitle?"<small>"+esc(x.subtitle)+"</small>":"")+'<span class="m">'+(CAT[x.category]?'<span class="tag '+CAT[x.category][1]+'">'+CAT[x.category][0]+"</span>":"")+"<span>"+fmt(x.date,"short")+"</span><span>"+Math.max(1,Math.round(words(x.body)/220))+" min read</span></span></a>").join("")+"</div></div>").join("")+"</div>"};
 function postView(id){const L=D("writing").filter(vis).sort(byDate),i=L.findIndex(x=>x.id===id),x=L[i];if(!x)return notFound();
-  return '<div class="progress" id="progress"></div><article class="wrap page-in"><a class="back" href="#/writing">'+ico("left")+'Writing</a><header class="article-head"><div class="meta">'+(CAT[x.category]?'<span class="tag '+CAT[x.category][1]+'">'+CAT[x.category][0]+"</span>":"")+draftTag(x)+"<span>"+fmt(x.date)+"</span><span>"+Math.max(1,Math.round(words(x.body)/220))+" min read</span>"+ed("post",x.id)+"</div><h1>"+esc(x.title)+"</h1>"+(x.subtitle?'<p class="dek">'+esc(x.subtitle)+"</p>":"")+"</header>"+
+  return '<div class="progress" id="progress"></div><article class="wrap page-in"><a class="back" href="#/experiences">'+ico("left")+'Experiences</a><header class="article-head"><div class="meta">'+(CAT[x.category]?'<span class="tag '+CAT[x.category][1]+'">'+CAT[x.category][0]+"</span>":"")+draftTag(x)+"<span>"+fmt(x.date)+"</span><span>"+Math.max(1,Math.round(words(x.body)/220))+" min read</span>"+ed("post",x.id)+"</div><h1>"+esc(x.title)+"</h1>"+(x.subtitle?'<p class="dek">'+esc(x.subtitle)+"</p>":"")+"</header>"+
    (x.cover?'<img src="'+esc(x.cover)+'" alt="" style="border-radius:18px;margin:0 0 34px;box-shadow:var(--shadow-hi)">':"")+'<div class="prose">'+md(x.body)+'</div><div class="endmark">✦</div>'+prevNext(L[i+1]&&{t:L[i+1].title,h:"#/writing/"+L[i+1].id},L[i-1]&&{t:L[i-1].title,h:"#/writing/"+L[i-1].id})+foot()+"</article>"}
 function setupProgress(){const p=$("#progress");if(!p)return;const on=()=>{const h=document.documentElement;p.style.width=Math.min(100,h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%"};addEventListener("scroll",on,{passive:true});on();S.cleanup.push(()=>removeEventListener("scroll",on))}
 
 /* ---------- TRIPS */
-const tripCover=t=>t.cover||(t.days||[]).flatMap(d=>d.photos||[]).map(p=>p.src||p)[0]||"";
+const tripCover=t=>t.cover||(t.days||[]).flatMap(d=>d.photos||[]).concat(t.photos||[]).map(p=>p.src||p)[0]||"";
 const tripDays=t=>(t.days||[]).length;
-const tripPhotos=t=>(t.days||[]).reduce((n,d)=>n+(d.photos||[]).length,0);
+const tripPhotos=t=>(t.days||[]).reduce((n,d)=>n+(d.photos||[]).length,0)+(t.photos||[]).length;
 function dateRange(a,b){if(!a)return"";const A=pd(a),B=pd(b);if(!B||a===b)return fmt(a);if(A.getFullYear()===B.getFullYear()&&A.getMonth()===B.getMonth())return MON[A.getMonth()].slice(0,3)+" "+A.getDate()+"–"+B.getDate()+", "+A.getFullYear();return fmt(a,"short")+" – "+fmt(b,"short")+", "+B.getFullYear()}
 V.trips=slug=>{if(slug)return tripView(slug);const T=D("trips"),L=T.trips.filter(vis).sort(byDate),st=T.states||[];
   return '<div class="wide page-in"><header class="head">'+PH("trips","Trips","Everywhere I\'ve been, day by day, with photos and what I thought.")+''+
@@ -309,7 +311,11 @@ function tripView(slug){const t=D("trips").trips.find(x=>x.slug===slug&&vis(x));
      return '<section class="dayblock" data-day="'+i+'"><button class="daycard" type="button" aria-expanded="false"><div class="ph">'+(ph[0]?'<img src="'+esc(ph[0].src)+'" alt="">':genBg(t.title+i))+'<div class="tt"><b>Day '+dayWord(i+1)+"</b><small>"+esc(d.title||(d.places||[]).map(p=>p.name).join(", "))+"</small><time>"+(d.date?fmt(d.date,"short"):"")+"</time></div></div></button>"+
        '<div class="daymore"><div>'+(S.edit?'<div class="dayedit"><button type="button" class="btn sm" data-tdayedit="'+esc(t.slug)+":"+i+'">Edit Day '+dayWord(i+1)+'</button><button type="button" class="btn sm" data-tphotos="'+esc(t.slug)+":"+i+'">'+ico("photos")+"Add photos</button></div>":"")+((d.places||[]).length?'<div class="dayplaces">'+d.places.map((p,k)=>'<button type="button" data-fly="'+i+":"+k+'">'+esc(p.name)+"</button>").join("")+"</div>":"")+'<div class="prose">'+md(d.body||"")+"</div>"+(ph.length?'<div class="gallery" data-gallery>'+ph.map((p,k)=>'<img src="'+esc(p.src)+'" alt="'+esc(p.caption||"")+'" data-k="'+k+'" loading="lazy">').join("")+"</div>":"")+"</div></div></section>"}).join("")
      :'<div class="empty"><b>Days coming soon</b>'+(S.edit?"Use Add Day One above to write your first entry.":"I'm still writing this trip up.")+"</div>")+
-   '</div><div class="stick"><div class="mapbox"><div id="daymap" style="height:100%"></div></div></div></div>'+foot()+"</div>"}
+   '</div><div class="stick"><div class="mapbox"><div id="daymap" style="height:100%"></div></div></div></div>'+dumpHTML(t)+foot()+"</div>"}
+function dumpHTML(t){const ph=(t.photos||[]).map(p=>typeof p==="string"?{src:p,caption:""}:p);if(!ph.length&&!S.edit)return"";
+  return '<section class="dump"><div class="sec-row"><h2>Photo dump</h2>'+(ph.length?'<span class="sub">'+ph.length+" photo"+(ph.length===1?"":"s")+"</span>":"")+(S.edit?'<button type="button" class="btn sm" data-tdump="'+esc(t.slug)+'">'+ico("photos")+"Add photos</button>":"")+"</div>"+
+   (S.edit?'<p class="dumphint">Drag photos from your computer anywhere onto this page. Drop them on a day to add them to that day, or anywhere else to put them here.</p>':"")+
+   (ph.length?'<div class="masonry" data-gallery>'+ph.map((p,k)=>'<figure>'+'<img src="'+esc(p.src)+'" alt="'+esc(p.caption||"")+'" data-k="'+k+'" loading="lazy">'+(p.caption?"<figcaption>"+esc(p.caption)+"</figcaption>":"")+"</figure>").join("")+"</div>":"")+"</section>"}
 function setupTrip(slug){const t=D("trips").trips.find(x=>x.slug===slug);const el=$("#daymap");if(!t||!el)return;const m=mkMap(el);if(!m)return;
   const days=t.days||[];const groups=days.map((d,i)=>(d.places||[]).filter(p=>p.lat!=null).map(p=>{const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:'<div class="vdot"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(m).bindTooltip("Day "+(i+1)+" · "+p.name,{className:"vtip",direction:"top",offset:[0,-8]});mk.on("click",()=>openDay(i,true));return{mk,p}}));
   const all=groups.flat().map(g=>[g.p.lat,g.p.lng]);
@@ -320,6 +326,16 @@ function setupTrip(slug){const t=D("trips").trips.find(x=>x.slug===slug);const e
   $$("[data-fly]").forEach(b=>b.addEventListener("click",()=>{const[i,k]=b.dataset.fly.split(":").map(Number);const g=groups[i]&&groups[i].find(x=>x.p===days[i].places[k]);if(g){m.flyTo([g.p.lat,g.p.lng],14,{duration:.8});g.mk.openTooltip()}}));
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=+en.target.dataset.day;$$(".dayblock").forEach(b=>b.classList.toggle("active",b===en.target));hot(i)}}),{rootMargin:"-40% 0px -50% 0px"});
   $$(".dayblock").forEach(b=>io.observe(b));S.cleanup.push(()=>io.disconnect());if(days.length===1||S.edit)days.forEach((_,i)=>openDay(i))}
+
+/* ---------- GADGETS */
+const GK={tech:"Tech",desk:"Desk setup",carry:"Everyday carry",apps:"Apps",wish:"Wishlist"};
+V.gadgets=()=>{const L=D("gadgets").filter(vis);const c=k=>L.filter(x=>k==="all"||x.category===k).length;
+  return '<div class="wide page-in"><header class="head">'+PH("gadgets","Gadgets","The things I use every day, why I like them, and what I want next.")+"</header>"+
+   '<div class="filters">'+chips("g",[["all","All",c("all")]].concat(Object.entries(GK).map(([k,l])=>[k,l,c(k)])).filter(x=>x[0]==="all"||x[2]>0),"all")+(S.edit?' <button class="btn primary sm" data-new="gadget">'+ico("plus")+"New gadget</button>":"")+'</div><div id="glist"></div>'+foot()+"</div>"};
+refreshers.g=()=>{const el=$("#glist");if(!el)return;const f=S.f.g||"all";const L=D("gadgets").filter(vis).filter(x=>f==="all"||x.category===f);
+  if(!L.length){el.innerHTML='<div class="empty"><b>Nothing here yet</b>'+(S.edit?"Click New gadget to add one.":"Coming soon.")+"</div>";return}
+  el.innerHTML='<div class="ggrid">'+L.map(x=>'<article class="gcard has-edit">'+ed("gadget",x.id,true)+'<div class="gph">'+(x.image?img(x.image,x.name):genBg(x.name)+'<span class="gl">'+esc((x.name||"?")[0])+"</span>")+"</div>"+
+    '<div class="gtx"><small>'+esc(GK[x.category]||x.category||"")+(x.since?" · since "+esc(x.since):"")+"</small>"+draftTag(x)+"<b>"+esc(x.name)+"</b>"+(x.note?'<div class="prose">'+md(x.note)+"</div>":"")+(x.link?'<a class="glink" href="'+esc(x.link)+'" target="_blank" rel="noopener">Have a look</a>':"")+"</div></article>").join("")+"</div>"};
 
 /* ---------- LIBRARY */
 const ST={want:{book:"TO READ",movie:"TO WATCH",show:"TO WATCH"},doing:{book:"READING",movie:"WATCHING",show:"WATCHING"},done:{book:"READ",movie:"WATCHED",show:"WATCHED"}};

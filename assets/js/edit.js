@@ -94,7 +94,7 @@ const K={
     after:x=>"#/writing/"+x.id},
   trip:{file:"trips",title:"Trip",list:()=>D("trips").trips,key:"slug",
     blank:()=>({id:"",slug:"",title:"",subtitle:"",place:"",start:"",end:"",cover:"",lat:null,lng:null,summary:"",days:[],draft:false}),
-    fields:[["title","big","Trip name"],["row",[["place","text","State or country"],["subtitle","text","One line about it"]]],["row",[["start","date","Start"],["end","date","End"]]],["latlng","latlng","Pin on the trips map"],["cover","photo","Cover photo"],["summary","md","The trip in a few paragraphs"],["days","days","Day by day"],["draft","bool","Draft (only you can see it)"]],
+    fields:[["title","big","Trip name"],["row",[["place","text","State or country"],["subtitle","text","One line about it"]]],["row",[["start","date","Start"],["end","date","End"]]],["latlng","latlng","Pin on the trips map"],["cover","photo","Cover photo"],["summary","md","The trip in a few paragraphs"],["days","days","Day by day"],["photos","photos","Photo dump","photos that don't belong to a day"],["draft","bool","Draft (only you can see it)"]],
     after:x=>"#/trips/"+x.slug},
   library:{file:"library",title:"Library",list:()=>D("library"),key:"id",
     blank:p=>({id:"",kind:p||"book",title:"",creator:"",year:"",status:"done",rating:null,date:today(),cover:"",review:"",quote:"",draft:false}),
@@ -121,6 +121,10 @@ const K={
     fields:[["row",[["name","text","Name (first word on line one, the rest in italics)"],["signature","text","Signature"]]],["intro","textarea","Intro on the home page"],["location","text","Location"],["deskPhotos","deskphotos","Photos on the desk","pick up to 5"],["links","links","Links","one per line, like: LinkedIn: https://…"]],after:()=>"#/"},
   page:{file:"site",title:"Page heading",single:()=>{const st=D("site");st.pages=st.pages||{};const d=VD.PAGEDEF[curPage]||{};const o=st.pages[curPage]=st.pages[curPage]||{};if(!o.title)o.title=d.title||"";if(o.lede==null||o.lede==="")o.lede=d.lede||"";return o},
     fields:[["title","big","Title"],["lede","textarea","The line under it"]],after:()=>location.hash||"#/"},
+  gadget:{file:"gadgets",title:"Gadget",list:()=>D("gadgets"),key:"id",
+    blank:p=>({id:"",name:"",category:p||"tech",since:"",link:"",image:"",note:"",draft:false}),
+    fields:[["category","seg","Kind",[["tech","Tech"],["desk","Desk setup"],["carry","Everyday carry"],["apps","Apps"],["wish","Wishlist"]]],["name","big","Name"],["row",[["since","text","Since","e.g. 2024"],["link","text","Link","optional"]]],["image","photo","Photo"],["note","md","Why I like it"],["draft","bool","Draft (only you can see it)"]],
+    after:()=>"#/gadgets"},
   states:{file:"trips",title:"States I've been to",single:()=>D("trips"),fields:[["states","lines","States","one per line"]],after:()=>"#/trips"},
 };
 
@@ -195,7 +199,7 @@ async function save(){if(!draft)return;collect();const def=K[kind];
   if(def.single){Object.assign(def.single(),strip(draft))}
   else{const list=def.list();const titleOf=draft.title||draft.name||draft.text||"item";
     if(def.key){if(!draft[def.key]){draft[def.key]=uid(titleOf.slice(0,50),list,def.key);if(kind==="trip")draft.id=draft.slug}}
-    if((kind==="experience"||kind==="post"||kind==="quote"||kind==="project")&&!String(draft.title||draft.name||draft.text||"").trim())return toast("Give it a title first");
+    if((kind==="experience"||kind==="post"||kind==="quote"||kind==="project"||kind==="gadget")&&!String(draft.title||draft.name||draft.text||"").trim())return toast("Give it a title first");
     if(kind==="photo"&&!draft.src)return toast("Add a photo first");
     const clean=strip(draft);
     if(isNew){if(kind==="milestone"||kind==="quote"||kind==="photo"||kind==="library")list.unshift(clean);else list.push(clean)}
@@ -243,7 +247,7 @@ function wire(ov){
     f.addEventListener("dragover",e=>e.preventDefault());f.addEventListener("drop",e=>{e.preventDefault();if(dragK!==f.dataset.tk||dragI==null)return;collect();const a=photoArr(dragK);const [m]=a.splice(dragI,1);a.splice(+f.dataset.ti,0,m);dragI=null;draw()})});
 }
 function pick(multi,cb){const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=multi;i.onchange=()=>i.files.length&&cb([...i.files]);i.click()}
-function dirFor(){if(kind==="trip")return "trips/"+(draft.slug||slug(draft.title)||"trip");if(kind==="experience")return "experiences/"+(draft.id||slug(draft.title)||"entry");if(kind==="post")return "writing/"+(draft.id||slug(draft.title)||"post");if(kind==="library")return "library";if(kind==="project")return "projects";return "photos"}
+function dirFor(){if(kind==="trip")return "trips/"+(draft.slug||slug(draft.title)||"trip");if(kind==="experience")return "experiences/"+(draft.id||slug(draft.title)||"entry");if(kind==="post")return "writing/"+(draft.id||slug(draft.title)||"post");if(kind==="library")return "library";if(kind==="project")return "projects";if(kind==="gadget")return "gadgets";return "photos"}
 async function setPhoto(k,file){collect();toast("Uploading…");try{draft[k]=await upload(file,dirFor());draw();toast("Photo added")}catch(e){toast("Upload failed: "+e.message)}}
 async function addPhotos(k,files){collect();const arr=photoArr(k);let n=0;toast("Uploading "+files.length+"…");
   for(const f of files){try{arr.push({src:await upload(f,dirFor()),caption:""});n++}catch(e){toast("One upload failed: "+e.message)}}
@@ -295,6 +299,19 @@ document.addEventListener("click",async e=>{
     toast("Uploading "+fs.length+" photo"+(fs.length===1?"":"s")+"…");
     try{d.photos=d.photos||[];for(const f of fs)d.photos.push({src:await upload(f,"trips/"+t.slug),caption:""});await saveFile("trips");toast("Photos added to Day "+(+i+1));VD.render()}catch(err){toast("Couldn't upload: "+err.message)}return}
 });
+/* ---------- trip photo dump: button + drag photos anywhere onto a trip page */
+async function addTripPhotos(sl,files,day){const t=tripBy(sl);if(!t||!files.length)return;const imgs=files.filter(f=>/^image\//.test(f.type));if(!imgs.length)return toast("Those aren't photos");
+  const target=day!=null&&t.days&&t.days[day]?(t.days[day].photos=t.days[day].photos||[]):(t.photos=t.photos||[]);
+  toast("Uploading "+imgs.length+" photo"+(imgs.length===1?"":"s")+"…");
+  try{for(const f of imgs)target.push({src:await upload(f,"trips/"+t.slug),caption:""});await saveFile("trips");toast(imgs.length+" added to "+(day!=null?"Day "+(day+1):"the photo dump"));VD.render()}catch(err){toast("Couldn't upload: "+err.message)}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-tdump]");if(!b)return;e.preventDefault();addTripPhotos(b.dataset.tdump,await pickFiles(true),null)});
+const onTrip=()=>{const m=location.hash.match(/^#\/trips\/([^/]+)/);return S.edit&&m&&!$("#overlay").children.length?decodeURIComponent(m[1]):null};
+let dragN=0;const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes("Files");
+const dropDay=e=>{const b=e.target.closest&&e.target.closest(".dayblock");return b?+b.dataset.day:null};
+document.addEventListener("dragenter",e=>{if(!onTrip()||!hasFiles(e))return;dragN++;document.body.classList.add("dropping")});
+document.addEventListener("dragleave",e=>{if(!onTrip()||!hasFiles(e))return;if(--dragN<=0){dragN=0;document.body.classList.remove("dropping")}});
+document.addEventListener("dragover",e=>{if(!onTrip()||!hasFiles(e))return;e.preventDefault();const d=dropDay(e);$$(".dayblock").forEach(b=>b.classList.toggle("droptarget",+b.dataset.day===d))});
+document.addEventListener("drop",e=>{const sl=onTrip();if(!sl||!hasFiles(e))return;e.preventDefault();dragN=0;document.body.classList.remove("dropping");$$(".dayblock").forEach(b=>b.classList.remove("droptarget"));addTripPhotos(sl,[...e.dataTransfer.files],dropDay(e))});
 async function setSitePalette(p){D("site").palette=p;try{await saveFile("site");toast("Colours saved for everyone")}catch(e){toast("Couldn't save colours: "+e.message)}}
 window.VDEdit={open,bar,setSitePalette,after(){}};
 })();
