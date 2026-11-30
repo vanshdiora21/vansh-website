@@ -1,0 +1,184 @@
+{
+  "portrait": "media/photos/v01.jpg",
+  "intro": "I'm 22, from Vile Parle in Bombay, and living alone in a one-bedroom in Uptown Charlotte. I think of myself as extroverted, friendly and an oversharer with the people I know. Since moving here I've found it hard to meet new people. Maybe it's that, or maybe I'm just enjoying time with myself.\n\nI have my whole life ahead of me, and I'm using this time to work out what I like and what I don't, and to go on adventures.",
+  "facts": [
+    {
+      "k": "Based in",
+      "v": "Charlotte, NC"
+    },
+    {
+      "k": "From",
+      "v": "Vile Parle, Bombay"
+    },
+    {
+      "k": "Studied",
+      "v": "CS + Finance, Boston University"
+    },
+    {
+      "k": "Work",
+      "v": "Investment analyst, Martello Re"
+    }
+  ],
+  "sections": [
+    {
+      "id": "now",
+      "title": "Now",
+      "kind": "text",
+      "hidden": false,
+      "text": "Year one of working in the US. Living in Uptown Charlotte, building the Mafia app for my friends, studying for CFA Level I in May, and planning a move to New York around the end of August 2027. I want to switch into markets, private equity or a hedge fund."
+    },
+    {
+      "id": "strengths",
+      "title": "Strengths",
+      "kind": "list",
+      "hidden": false,
+      "note": "First draft, from what I've said so far. Rewrite these in your own words.",
+      "items": [
+        "Extroverted and friendly with my people",
+        "I build and ship. Bol Mat is on the App Store",
+        "I love setting up systems and perfecting routines",
+        "I say yes to adventure and high-adrenaline things",
+        "I like learning new skills"
+      ]
+    },
+    {
+      "id": "weaknesses",
+      "title": "What I'm working on",
+      "kind": "list",
+      "hidden": false,
+      "note": "First draft. Rewrite these in your own words.",
+      "items": [
+        "Consistency. The gym has been on and off for a while",
+        "Meeting new people in a new city",
+        "Finance doesn't always come naturally to me yet",
+        "Saying no to the weekend snack run"
+      ]
+    },
+    {
+      "id": "interests",
+      "title": "Interests",
+      "kind": "chips",
+      "hidden": false,
+      "items": [
+        "Gym",
+        "Movies",
+        "TV",
+        "Stand-up comedy",
+        "Building AI things",
+        "Making apps",
+        "Cricket",
+        "Football",
+        "Pickleball",
+        "Music",
+        "Gaming",
+        "Travelling to new places",
+        "High-adrenaline activities",
+        "Learning new skills",
+        "Perfecting routines"
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions I'm sitting with",
+      "kind": "text",
+      "hidden": false,
+      "text": "**What do I want to do with my life?** My goal is to eventually run my own business. Everything I do now is to understand how businesses work, inside and outside tech, both how they run and how they think.\n\n**My own finance firm, or the family business?** Finance is the unknown. I don't know exactly what's happening, and it doesn't all come naturally to me. The family business, Swastik Industrial Works (stainless steel fasteners), is simple, but it means staying in my dad's shadow. It also has a lot of room to grow, because the systems are already set up. I don't know which way I'm leaning yet."
+    },
+    {
+      "id": "next3",
+      "title": "The next three years",
+      "kind": "list",
+      "hidden": false,
+      "items": [
+        "Know what I want to pursue for the rest of my life",
+        "Move to New York",
+        "Make real friends here",
+        "Travel the US, as many states as I can now that I have a car",
+        "Scuba diving, paragliding, and every high-adrenaline thing I can",
+        "Read every book I own",
+        "Live life exhilaratingly"
+      ]
+    },
+    {
+      "id": "someday",
+      "title": "Someday",
+      "kind": "list",
+      "hidden": false,
+      "items": [
+        "Run my own business",
+        "Open a café in India, maybe a board-game café or a hangout spot"
+      ]
+    },
+    {
+      "id": "growing",
+      "title": "Growing up",
+      "kind": "timeline",
+      "hidden": false,
+      "items": [
+        {
+          "when": "School",
+          "title": "SVKM, Vile Parle",
+          "body": "The first ten years of school."
+        },
+        {
+          "when": "4 years",
+          "title": "Karate",
+          "body": ""
+        },
+        {
+          "when": "8th–11th grade",
+          "title": "FRC robotics",
+          "body": "Five years at an international level. We travelled to the US twice a year, and did a lot of social and outreach work."
+        },
+        {
+          "when": "11th–12th",
+          "title": "Jamnabai, IBDP",
+          "body": ""
+        },
+        {
+          "when": "College",
+          "title": "Boston University",
+          "body": "Dual degree in Computer Science + Finance. A semester making coffee at a café, then two years at CASEL doing outreach and events, and spreading the word about the new office."
+        },
+        {
+          "when": "Aug 2026",
+          "title": "Moved to Charlotte",
+          "body": "Investment analyst in asset allocation at Martello Re."
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "My people",
+      "kind": "people",
+      "hidden": true,
+      "note": "Hidden from visitors until you decide. It names family and friends.",
+      "groups": [
+        {
+          "title": "Family",
+          "text": "Back home in Bombay I share a room with my brother Dhrum, and live with my parents and grandparents.\n- Mom (Alpa Diora): a housewife who runs her own business, and very religious.\n- Dad (Mitesh Diora): a businessman who enjoys comedy, cricket and pickleball.\n- Dada (grandfather): started the business, and goes to work every chance he gets.\n- Baa (grandmother): can't move much, so she's bored a lot of the time.\n- Dhrum: my brother, my roommate back home.\nExtended family: Fia, Ami Bhabhi, Jenil Mama, Mummyji, Jinay, Yuvi, Smit, ARV / Pankti Bhabhi."
+        },
+        {
+          "title": "Jannhya",
+          "text": "Jannhya. She lives in Salt Lake City and just started a role at Goldman Sachs as an operations analyst. We met freshman year and started dating sophomore year."
+        },
+        {
+          "title": "Friends",
+          "text": "- Lived with me: Sam, Arhan, Dharam\n- College (BU): Kush, Shrey, Vivaan Mehta, Harsh, Vish\n- Jamnabai: Vedant Gedela, Ronit, Aryan Ghosh, Rhea, Armaan, Vivaan Jogeshwar\n- Since junior KG, grew up together: Aarav (aeronautical engineer designing parachutes at a startup in Mumbai) and Rutej (mechanical engineer at Mahindra & Mahindra in Chennai)\n- SVKM: Vedika"
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "title": "A few things about me",
+      "kind": "list",
+      "hidden": false,
+      "items": [
+        "Vegetarian: no eggs, no meat, no fish",
+        "I did karate for four years",
+        "I flew to the US twice a year for robotics as a kid",
+        "12 states so far, and counting"
+      ]
+    }
+  ]
+}

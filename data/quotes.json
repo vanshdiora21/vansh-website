@@ -1,0 +1,18 @@
+[
+  {
+    "id": "q-sample-1",
+    "text": "Pin a line that stopped you here.",
+    "who": "Someone worth quoting",
+    "source": "Where I read it",
+    "date": "2026-11-30",
+    "draft": true
+  },
+  {
+    "id": "q-sample-2",
+    "text": "Quotes from books, films, my dad, a stranger at the gym. Anything.",
+    "who": "Me",
+    "source": "This board",
+    "date": "2026-11-30",
+    "draft": true
+  }
+]

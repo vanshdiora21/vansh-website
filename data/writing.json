@@ -1,0 +1,22 @@
+[
+  {
+    "id": "why-this-site",
+    "title": "Why I'm building this place",
+    "subtitle": "A home for what I live, read, watch and think",
+    "category": "essay",
+    "date": "2026-11-30",
+    "cover": "",
+    "body": "My go-to place for my whole life. What I'm doing right now, my to-dos, money and subscriptions, long-term plans, gym and food, daily and weekly routines, plus my journals, thoughts, memories and everything I watch and read.\n\n*(Draft: rewrite this in your own voice, then switch off Draft to publish it.)*",
+    "draft": true
+  },
+  {
+    "id": "money-story-sample",
+    "title": "A money story (sample)",
+    "subtitle": "Something I learned the expensive way",
+    "category": "money",
+    "date": "2026-11-30",
+    "cover": "",
+    "body": "Sample draft. Write a financial story here: a mistake, a win, or something you heard at work.",
+    "draft": true
+  }
+]

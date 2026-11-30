@@ -1,0 +1,28 @@
+{
+  "name": "Vansh Diora",
+  "tagline": "Bombay kid, Charlotte for now, figuring it out out loud.",
+  "intro": "Hey, I'm Vansh. I grew up in Vile Parle, Bombay, studied Computer Science and Finance at Boston University, and now work as an investment analyst in Charlotte. This is where I keep what I'm living through: trips, books and films, things I've built, and what I think about all of it.",
+  "location": "Charlotte, NC",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": ""
+    },
+    {
+      "label": "GitHub",
+      "url": ""
+    },
+    {
+      "label": "Email",
+      "url": ""
+    }
+  ],
+  "deskPhotos": [
+    "v02",
+    "v07",
+    "v20",
+    "v15",
+    "v03"
+  ],
+  "portrait": "v01"
+}

@@ -1,0 +1,119 @@
+{
+  "projects": [
+    {
+      "id": "bol-mat",
+      "name": "Bol Mat",
+      "desc": "My app, live on the App Store",
+      "year": "2026",
+      "status": "live",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    },
+    {
+      "id": "mafia",
+      "name": "Mafia",
+      "desc": "The party game, built to play with my friends",
+      "year": "2026",
+      "status": "building",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    },
+    {
+      "id": "taboo",
+      "name": "Taboo",
+      "desc": "A Taboo game app",
+      "year": "2026",
+      "status": "done",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    },
+    {
+      "id": "declare",
+      "name": "Declare",
+      "desc": "A game for the App Store",
+      "year": "2026",
+      "status": "planned",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    },
+    {
+      "id": "this-site",
+      "name": "This website",
+      "desc": "Where I keep everything I live, read and think",
+      "year": "2026",
+      "status": "live",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    },
+    {
+      "id": "trading",
+      "name": "Trading Workbench",
+      "desc": "Backtesting and paper trading, built for myself",
+      "year": "2026",
+      "status": "building",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    },
+    {
+      "id": "work-automation",
+      "name": "Automation at work",
+      "desc": "Small tools that save time at Martello Re",
+      "year": "2026",
+      "status": "building",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    },
+    {
+      "id": "clipping",
+      "name": "Clipping system",
+      "desc": "Short clips from creators' videos, paid on views, run automatically",
+      "year": "2027",
+      "status": "planned",
+      "link": "",
+      "cover": "",
+      "body": "",
+      "draft": false
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2026",
+      "title": "Bol Mat went live on the App Store",
+      "body": ""
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Started my first job, at Martello Re",
+      "body": ""
+    },
+    {
+      "date": "2026",
+      "title": "Finished the Taboo app",
+      "body": ""
+    },
+    {
+      "date": "College",
+      "title": "Two years at CASEL",
+      "body": "Outreach, events, and spreading the word about the new office."
+    },
+    {
+      "date": "8th–11th grade",
+      "title": "FRC robotics at an international level",
+      "body": "Five years, two US trips a year."
+    }
+  ]
+}

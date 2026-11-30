@@ -1,0 +1,40 @@
+[
+  {
+    "id": "cut-begins",
+    "type": "reflection",
+    "title": "Getting consistent with myself",
+    "date": "2026-11-21",
+    "place": "Charlotte, NC",
+    "body": "I've been gymming on and off for a while and have a muscular build. Had ACL surgery about a year ago (late 2025); now about a year out and slowly getting back to normal. Goal: cut from 92 kg to 82 kg (6 ft), get leaner, and finally be consistent with myself.\n\nI go to the gym every morning before work. It's a ten-minute drive. Now I finally want to get consistent with myself.",
+    "photos": [],
+    "tags": [
+      "gym"
+    ],
+    "draft": false
+  },
+  {
+    "id": "moved-to-charlotte",
+    "type": "event",
+    "title": "First day at Martello Re",
+    "date": "2026-08-24",
+    "place": "Charlotte, NC",
+    "body": "Started as an investment analyst in asset allocation. Year one of three in the US.",
+    "photos": [],
+    "tags": [
+      "work",
+      "charlotte"
+    ],
+    "draft": false
+  },
+  {
+    "id": "sample-memory",
+    "type": "memory",
+    "title": "A memory to write (sample)",
+    "date": "2026-11-30",
+    "place": "",
+    "body": "This is a sample draft. Only you can see it, in edit mode. Write about a moment you never want to forget: where you were, who was there, and what it felt like.",
+    "photos": [],
+    "tags": [],
+    "draft": true
+  }
+]

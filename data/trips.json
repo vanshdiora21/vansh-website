@@ -1,0 +1,93 @@
+{
+  "states": [
+    "Utah",
+    "California",
+    "Massachusetts",
+    "North Carolina",
+    "Virginia",
+    "Illinois",
+    "New York",
+    "New Hampshire",
+    "Maine",
+    "Vermont",
+    "Florida",
+    "Nevada"
+  ],
+  "trips": [
+    {
+      "slug": "salt-lake-city",
+      "title": "Salt Lake City",
+      "place": "Utah",
+      "lat": 40.7608,
+      "lng": -111.891,
+      "id": "salt-lake-city",
+      "subtitle": "",
+      "start": "",
+      "end": "",
+      "cover": "",
+      "summary": "",
+      "days": [],
+      "draft": false
+    },
+    {
+      "slug": "virginia",
+      "title": "Virginia",
+      "place": "Virginia",
+      "lat": 37.5407,
+      "lng": -77.436,
+      "id": "virginia",
+      "subtitle": "",
+      "start": "",
+      "end": "",
+      "cover": "",
+      "summary": "",
+      "days": [],
+      "draft": false
+    },
+    {
+      "slug": "lake-norman",
+      "title": "Lake Norman",
+      "place": "North Carolina",
+      "lat": 35.55,
+      "lng": -80.93,
+      "id": "lake-norman",
+      "subtitle": "",
+      "start": "",
+      "end": "",
+      "cover": "",
+      "summary": "",
+      "days": [],
+      "draft": false
+    },
+    {
+      "slug": "crowders-mountain",
+      "title": "Crowders Mountain",
+      "place": "North Carolina",
+      "lat": 35.2134,
+      "lng": -81.2934,
+      "id": "crowders-mountain",
+      "subtitle": "",
+      "start": "",
+      "end": "",
+      "cover": "",
+      "summary": "",
+      "days": [],
+      "draft": false
+    },
+    {
+      "slug": "san-diego",
+      "title": "San Diego",
+      "place": "California",
+      "lat": 32.7157,
+      "lng": -117.1611,
+      "id": "san-diego",
+      "subtitle": "",
+      "start": "",
+      "end": "",
+      "cover": "",
+      "summary": "",
+      "days": [],
+      "draft": false
+    }
+  ]
+}
