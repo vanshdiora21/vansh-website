@@ -1,5 +1,33 @@
 [
   {
+    "id": "hershey",
+    "kind": "book",
+    "title": "Hershey",
+    "creator": "",
+    "year": "2026",
+    "status": "done",
+    "rating": null,
+    "date": "2026-11-30",
+    "cover": "media/library/hershey.jpg",
+    "review": "",
+    "quote": "",
+    "draft": false
+  },
+  {
+    "id": "d-day",
+    "kind": "book",
+    "title": "D Day",
+    "creator": "Stephen E Ambrose",
+    "year": "",
+    "status": "want",
+    "rating": null,
+    "date": "2026-11-30",
+    "cover": "media/library/dday.jpg",
+    "review": "",
+    "quote": "",
+    "draft": false
+  },
+  {
     "id": "b01",
     "kind": "book",
     "title": "Return of the Spider",
@@ -8,7 +36,7 @@
     "status": "want",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/return-of-spider.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -22,7 +50,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/end-of-oak-street.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -36,7 +64,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/dog-stars.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -50,7 +78,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/coyote.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -64,7 +92,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/uprising.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -92,7 +120,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/vibe.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -106,7 +134,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/dhrisyam.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -120,7 +148,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/social-reckoning.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -148,7 +176,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/pickpocket.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -162,7 +190,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/wildhorse.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -176,7 +204,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/ramayana.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -190,7 +218,7 @@
     "status": "done",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/mirzaput.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -218,7 +246,7 @@
     "status": "doing",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/roadies.jpg",
     "review": "",
     "quote": "",
     "draft": false
@@ -232,7 +260,7 @@
     "status": "doing",
     "rating": null,
     "date": "",
-    "cover": "",
+    "cover": "media/library/vq.jpg",
     "review": "",
     "quote": "",
     "draft": false
